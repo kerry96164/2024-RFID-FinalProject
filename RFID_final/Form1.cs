@@ -36,6 +36,8 @@ namespace RFID_final
 
         delegate void DisplayB(Byte data);
         delegate void DisplayS(String data);
+
+
         // 設定伺服器的 IP 和 Port
         string serverIp = "140.113.13.197"; // 本地測試
         int serverPort = 5000; // 伺服器監聽的 Port
@@ -269,12 +271,16 @@ namespace RFID_final
             if (isLend[dockNumber-1])
             {
                 LoadImageToPictureBox(pictureBox, "bike.png");
-                DisplayString("車柱" + dockNumber+ " 已成功還車!  "+"請放上卡片");
+                DisplayString("車柱" + dockNumber+ " 已成功還車!  " +"\r\n"
+                                        +"還車時間: " +DateTime.Now.ToString()+"\r\n"
+                                        + "請放上卡片");
             }
             else
             {
                 LoadImageToPictureBox(pictureBox, "dock.png");
-                DisplayString("車柱" + dockNumber+" 已成功借出!  "+"請取回卡片" );
+                DisplayString("車柱" + dockNumber+" 已成功借出!  "+ "\r\n"   
+                                        + "借用時間: " + DateTime.Now.ToString() + "\r\n"
+                                        + "請取回卡片");
             }
 
             // 切換布林值，讓下一次顯示另一張圖片
