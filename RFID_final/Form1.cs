@@ -10,13 +10,15 @@ using System.Windows.Forms;
 using System.IO.Ports;
 using System.Threading;
 using System.Net.Sockets;
+using System.IO;     
+
 
 namespace RFID_final
 {
     public partial class Form1 : Form
     {
-        static SerialPort serialPort1; //控制Serialport類別
-        static SerialPort serialPort2; //控制Serialport類別
+        static SerialPort serialPort1; // 卡片用Port1
+        static SerialPort serialPort2; // 車柱用Port2
         public Form1()
         {
             InitializeComponent();
@@ -32,8 +34,34 @@ namespace RFID_final
         string serverIp = "140.113.13.197"; // 本地測試
         int serverPort = 5000; // 伺服器監聽的 Port
 
+        public void LoadImageToPictureBox(PictureBox pictureBox, string imageName)
+        {
+            try
+            {
+                // 取得圖片路徑，這裡假設圖片在專案根目錄的 "picture" 資料夾下
+                string imagePath = Path.Combine(Application.StartupPath, "..", "..", "..", "picture", imageName);
 
-        private void Form1_Load(object sender, EventArgs e)
+                // 確認圖片檔案是否存在
+                if (File.Exists(imagePath))
+                {
+                    // 加載圖片並顯示到 PictureBox
+                    pictureBox.Image = Image.FromFile(imagePath);
+                    pictureBox.SizeMode = PictureBoxSizeMode.Zoom; // 按比例縮放顯示
+                }
+                else
+                {
+                    MessageBox.Show("圖片不存在，請確認路徑！", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                // 處理錯誤並顯示錯誤訊息
+                MessageBox.Show($"發生錯誤：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
+            private void Form1_Load(object sender, EventArgs e)
         {
             string[] serialitems = SerialPort.GetPortNames();
             comboBox1.DataSource = serialitems;
@@ -44,6 +72,11 @@ namespace RFID_final
             "9600","19200","57600","115200"};
             comboBox2.DataSource = baudrate_card;
             comboBox4.DataSource = baudrate_bike;
+            LoadImageToPictureBox(pictureBox1, "bike.png");
+            LoadImageToPictureBox(pictureBox2, "dock.png");
+            LoadImageToPictureBox(pictureBox3, "bike.png");
+            LoadImageToPictureBox(pictureBox4, "bike.png");
+
         }
 
         private void button6_Click_1(object sender, EventArgs e)
@@ -66,9 +99,11 @@ namespace RFID_final
 
                     button6.Enabled = false;
                     textBox6.Text = "";
-                    groupBox1.Hide();
-                    tabControl1.Visible = true;
+
                 }
+                groupBox1.Hide();
+                
+                tabControl1.Visible = true;
 
             }
             catch (UnauthorizedAccessException)
@@ -168,6 +203,16 @@ namespace RFID_final
         }
 
         private void button4_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void progressBar1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label16_Click(object sender, EventArgs e)
         {
 
         }
