@@ -264,6 +264,7 @@ namespace RFID_final
             this.button5.TabIndex = 34;
             this.button5.Text = "Clear TextBox\r\n";
             this.button5.UseVisualStyleBackColor = true;
+            this.button5.Click += new System.EventHandler(this.button5_Click);
             // 
             // textBox2
             // 
@@ -367,6 +368,7 @@ namespace RFID_final
             this.button2.TabIndex = 19;
             this.button2.Text = "租借";
             this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // button1
             // 

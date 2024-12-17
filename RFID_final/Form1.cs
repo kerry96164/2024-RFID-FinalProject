@@ -10,7 +10,7 @@ using System.Windows.Forms;
 using System.IO.Ports;
 using System.Threading;
 using System.Net.Sockets;
-using System.IO;     
+using System.IO;
 
 
 namespace RFID_final
@@ -30,38 +30,17 @@ namespace RFID_final
         }
 
         private Thread t;
+        byte[] data = new byte[6];
+        private PictureBox[] pictureBoxes = new PictureBox[4];  // 存放 4 個 PictureBox
+        private bool[] isLend = new bool[4];  // 用來追蹤每個 PictureBox 當前顯示的圖片狀態
+
+        delegate void DisplayB(Byte data);
+        delegate void DisplayS(String data);
         // 設定伺服器的 IP 和 Port
         string serverIp = "140.113.13.197"; // 本地測試
         int serverPort = 5000; // 伺服器監聽的 Port
 
-        public void LoadImageToPictureBox(PictureBox pictureBox, string imageName)
-        {
-            try
-            {
-                // 取得圖片路徑，這裡假設圖片在專案根目錄的 "picture" 資料夾下
-                string imagePath = Path.Combine(Application.StartupPath, "..", "..", "..", "picture", imageName);
-
-                // 確認圖片檔案是否存在
-                if (File.Exists(imagePath))
-                {
-                    // 加載圖片並顯示到 PictureBox
-                    pictureBox.Image = Image.FromFile(imagePath);
-                    pictureBox.SizeMode = PictureBoxSizeMode.Zoom; // 按比例縮放顯示
-                }
-                else
-                {
-                    MessageBox.Show("圖片不存在，請確認路徑！", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
-            catch (Exception ex)
-            {
-                // 處理錯誤並顯示錯誤訊息
-                MessageBox.Show($"發生錯誤：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-
-            private void Form1_Load(object sender, EventArgs e)
+        private void Form1_Load(object sender, EventArgs e)
         {
             string[] serialitems = SerialPort.GetPortNames();
             comboBox1.DataSource = serialitems;
@@ -76,7 +55,6 @@ namespace RFID_final
             LoadImageToPictureBox(pictureBox2, "dock.png");
             LoadImageToPictureBox(pictureBox3, "bike.png");
             LoadImageToPictureBox(pictureBox4, "bike.png");
-
         }
 
         private void button6_Click_1(object sender, EventArgs e)
@@ -102,7 +80,7 @@ namespace RFID_final
 
                 }
                 groupBox1.Hide();
-                
+
                 tabControl1.Visible = true;
 
             }
@@ -154,7 +132,7 @@ namespace RFID_final
                     string messageToSend = textBox1.Text + " "                  //姓名
                                                             + textBox3.Text + " "               //電話
                                                             + textBox4.Text + " "               //Email
-                                                            + textBox5.Text + "\n" ;           //卡片UID
+                                                            + textBox5.Text + "\n";           //卡片UID
                     byte[] dataToSend = Encoding.UTF8.GetBytes(messageToSend);
 
                     // 發送資料到伺服器
@@ -216,5 +194,82 @@ namespace RFID_final
         {
 
         }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            textBox2.Clear();
+        }
+        private void DisplayByte(Byte data)
+        {
+            if (this.InvokeRequired)
+            {
+                DisplayB d = new DisplayB(DisplayByte);
+                this.Invoke(d, new Object[] { data });
+            }
+            else
+            {
+                textBox1.Text += data.ToString() + Environment.NewLine;
+            }
+        }
+        private void DisplayString(String data)
+        {
+            if (this.InvokeRequired)
+            {
+                DisplayS d = new DisplayS(DisplayString);
+                this.Invoke(d, new Object[] { data });
+            }
+            else
+            {
+                textBox1.Text += data + Environment.NewLine;
+                textBox1.SelectionStart = textBox1.Text.Length;
+                textBox1.ScrollToCaret();
+            }
+        }
+        public void LoadImageToPictureBox(PictureBox pictureBox, string imageName)
+        {
+            try
+            {
+                // 取得圖片路徑，這裡假設圖片在專案根目錄的 "picture" 資料夾下
+                string imagePath = Path.Combine(Application.StartupPath, "..", "..", "..", "picture", imageName);
+
+                // 確認圖片檔案是否存在
+                if (File.Exists(imagePath))
+                {
+                    // 加載圖片並顯示到 PictureBox
+                    pictureBox.Image = Image.FromFile(imagePath);
+                    pictureBox.SizeMode = PictureBoxSizeMode.Zoom; // 按比例縮放顯示
+                }
+                else
+                {
+                    MessageBox.Show("圖片不存在，請確認路徑！", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                // 處理錯誤並顯示錯誤訊息
+                MessageBox.Show($"發生錯誤：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            ToggleImageForPictureBox(pictureBox1, ref isLend[1]);
+        }
+
+        private void ToggleImageForPictureBox(PictureBox pictureBox, ref bool isFirstImage)
+        {
+            if (isFirstImage)
+            {
+                LoadImageToPictureBox(pictureBox, "bike.png");
+            }
+            else
+            {
+                LoadImageToPictureBox(pictureBox, "dock.png");
+            }
+
+            // 切換布林值，讓下一次顯示另一張圖片
+            isFirstImage = !isFirstImage;
+        }
     }
 }
+
