@@ -32,7 +32,7 @@ namespace RFID_final
         private Thread t;
         byte[] data = new byte[6];
         private PictureBox[] pictureBoxes = new PictureBox[4];  // 存放 4 個 PictureBox
-        private bool[] isLend = { true, false, true, true };  // 用來追蹤每個 PictureBox 當前顯示的圖片狀態
+        private bool[] isLend = { false, true, false, false };  // 用來追蹤每個 PictureBox 當前顯示的圖片狀態
 
         delegate void DisplayB(Byte data);
         delegate void DisplayS(String data);
@@ -51,10 +51,11 @@ namespace RFID_final
             "9600","19200","57600","115200"};
             comboBox2.DataSource = baudrate_card;
             comboBox4.DataSource = baudrate_bike;
-            ToggleImageForPictureBox(pictureBox1, ref isLend[0]);
-            ToggleImageForPictureBox(pictureBox2, ref isLend[1]);
-            ToggleImageForPictureBox(pictureBox3, ref isLend[2]);
-            ToggleImageForPictureBox(pictureBox4, ref isLend[3]);
+            LoadImageToPictureBox(pictureBox1, "bike.png");
+            LoadImageToPictureBox(pictureBox2, "dock.png");
+            LoadImageToPictureBox(pictureBox3, "bike.png");
+            LoadImageToPictureBox(pictureBox4, "bike.png");
+
         }
 
         private void button6_Click_1(object sender, EventArgs e)
@@ -203,7 +204,7 @@ namespace RFID_final
             }
             else
             {
-                textBox1.Text += data.ToString() + Environment.NewLine;
+                textBox2.Text += data.ToString() + Environment.NewLine;
             }
         }
         private void DisplayString(String data)
@@ -215,9 +216,9 @@ namespace RFID_final
             }
             else
             {
-                textBox1.Text += data + Environment.NewLine;
-                textBox1.SelectionStart = textBox1.Text.Length;
-                textBox1.ScrollToCaret();
+                textBox2.Text += data + Environment.NewLine;
+                textBox2.SelectionStart = textBox1.Text.Length;
+                textBox2.ScrollToCaret();
             }
         }
         public void LoadImageToPictureBox(PictureBox pictureBox, string imageName)
@@ -248,37 +249,46 @@ namespace RFID_final
 
         private void button1_Click_1(object sender, EventArgs e)  //模擬Channel觸發
         {
-            ToggleImageForPictureBox(pictureBox1, ref isLend[0]);
+            ToggleImageForPictureBox(pictureBox1, 1);
         }
         private void button2_Click(object sender, EventArgs e) 
         {
-            ToggleImageForPictureBox(pictureBox2, ref isLend[1]);
+            ToggleImageForPictureBox(pictureBox2, 2);
         }
         private void button3_Click(object sender, EventArgs e)
         {
-            ToggleImageForPictureBox(pictureBox3, ref isLend[2]);
+            ToggleImageForPictureBox(pictureBox3, 3);
         }
         private void button4_Click_1(object sender, EventArgs e)
         {
-            ToggleImageForPictureBox(pictureBox4, ref isLend[3]);
+            ToggleImageForPictureBox(pictureBox4, 4);
         }
 
-        private void ToggleImageForPictureBox(PictureBox pictureBox, ref bool isFirstImage)
+        private void ToggleImageForPictureBox(PictureBox pictureBox, int dockNumber)
         {
-            if (isFirstImage)
+            if (isLend[dockNumber-1])
             {
                 LoadImageToPictureBox(pictureBox, "bike.png");
+                DisplayString("車柱" + dockNumber+ " 已成功還車!  "+"請放上卡片");
             }
             else
             {
                 LoadImageToPictureBox(pictureBox, "dock.png");
+                DisplayString("車柱" + dockNumber+" 已成功借出!  "+"請取回卡片" );
             }
 
             // 切換布林值，讓下一次顯示另一張圖片
-            isFirstImage = !isFirstImage;
+            isLend[dockNumber-1] = !isLend[dockNumber-1];
         }
 
-
+        private void button8_Click(object sender, EventArgs e)
+        {
+            textBox2.Clear();
+            textBox6.Clear();
+            button6.Enabled = true;
+            groupBox1.Show();
+            tabControl1.Visible = false;
+        }
     }
 }
 
