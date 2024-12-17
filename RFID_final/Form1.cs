@@ -272,15 +272,15 @@ namespace RFID_final
             {
                 LoadImageToPictureBox(pictureBox, "bike.png");
                 DisplayString("車柱" + dockNumber+ " 已成功還車!  " +"\r\n"
-                                        +"還車時間: " +DateTime.Now.ToString()+"\r\n"
-                                        + "請放上卡片");
+                                        +"還車時間: " +DateTime.Now.ToString()+"\r\n");
+                MessageBox.Show("請感應交通卡","歸還成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
                 LoadImageToPictureBox(pictureBox, "dock.png");
                 DisplayString("車柱" + dockNumber+" 已成功借出!  "+ "\r\n"   
-                                        + "借用時間: " + DateTime.Now.ToString() + "\r\n"
-                                        + "請取回卡片");
+                                        + "借用時間: " + DateTime.Now.ToString() + "\r\n");
+                MessageBox.Show("請取回交通卡", "借車成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
             // 切換布林值，讓下一次顯示另一張圖片
