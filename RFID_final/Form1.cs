@@ -15,13 +15,18 @@ namespace RFID_final
 {
     public partial class Form1 : Form
     {
+        static SerialPort serialPort1; //控制Serialport類別
+        static SerialPort serialPort2; //控制Serialport類別
         public Form1()
         {
             InitializeComponent();
+            serialPort1 = new SerialPort();
+            serialPort2 = new SerialPort();
+
             groupBox1.Show();
-            tabControl1.Visible =false;
+            tabControl1.Visible = false;
         }
-        private SerialPort _serialport = null;
+
         private Thread t;
         // 設定伺服器的 IP 和 Port
         string serverIp = "140.113.13.197"; // 本地測試
@@ -41,99 +46,36 @@ namespace RFID_final
             comboBox4.DataSource = baudrate_bike;
         }
 
-        private void process1_Exited(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-
-            try
-            {
-                // 創建 TCP 客戶端並連接伺服器
-                using (TcpClient client = new TcpClient(serverIp, serverPort))
-                {
-                    // 顯示連接成功的訊息
-                    MessageBox.Show("連接成功！", "訊息", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    // 獲取網路流
-                    NetworkStream stream = client.GetStream();
-
-                    // 要發送的訊息
-                    string messageToSend = "Hello, Server!";
-                    byte[] dataToSend = Encoding.UTF8.GetBytes(messageToSend);
-
-                    // 發送資料到伺服器
-                    stream.Write(dataToSend, 0, dataToSend.Length);
-                    MessageBox.Show($"已發送訊息：{messageToSend}");
-
-                    // 接收伺服器的回應
-                    byte[] dataReceived = new byte[1024];
-                    int bytesRead = stream.Read(dataReceived, 0, dataReceived.Length);
-                    string messageReceived = Encoding.UTF8.GetString(dataReceived, 0, bytesRead);
-
-                    // 顯示接收到的訊息
-                    MessageBox.Show($"接收到伺服器回應：{messageReceived}");
-                }
-            }
-            catch (Exception ex)
-            {
-                // 處理錯誤並顯示錯誤訊息
-                MessageBox.Show($"發生錯誤：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void pictureBox3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button6_Click(object sender, EventArgs e)
-        {
-            _serialport = new SerialPort(comboBox1.SelectedItem.ToString(),
-            Convert.ToInt32(comboBox2.SelectedItem), Parity.None, 8, StopBits.One);
-        }
-
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void button6_Click_1(object sender, EventArgs e)
         {
-            groupBox1.Hide();
-            tabControl1.Visible = true;
+            try
+            {
+                if (comboBox1.Text == "" || comboBox3.Text == "")
+                {
+                    textBox6.Text = "Please select port settings";
+                }
+                else
+                {
+                    serialPort1.PortName = comboBox1.Text;
+                    serialPort1.BaudRate = Convert.ToInt32(comboBox2.Text);
+                    serialPort1.Open();
+
+                    serialPort2.PortName = comboBox3.Text;
+                    serialPort2.BaudRate = Convert.ToInt32(comboBox2.Text);
+                    serialPort2.Open();
+
+                    button6.Enabled = false;
+                    textBox6.Text = "";
+                    groupBox1.Hide();
+                    tabControl1.Visible = true;
+                }
+
+            }
+            catch (UnauthorizedAccessException)
+            {
+                textBox6.Text = "UnauthorizedAccessException";
+            }
+
         }
 
         private void label7_Click(object sender, EventArgs e)
@@ -221,6 +163,11 @@ namespace RFID_final
         }
 
         private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button4_Click_1(object sender, EventArgs e)
         {
 
         }

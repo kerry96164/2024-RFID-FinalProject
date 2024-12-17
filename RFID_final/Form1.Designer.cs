@@ -62,11 +62,11 @@ namespace RFID_final
             this.button6 = new System.Windows.Forms.Button();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.comboBox3 = new System.Windows.Forms.ComboBox();
             this.label12 = new System.Windows.Forms.Label();
             this.comboBox4 = new System.Windows.Forms.ComboBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.comboBox3 = new System.Windows.Forms.ComboBox();
+            this.textBox6 = new System.Windows.Forms.TextBox();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -84,7 +84,7 @@ namespace RFID_final
             this.tabControl1.Location = new System.Drawing.Point(2, 12);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(861, 546);
+            this.tabControl1.Size = new System.Drawing.Size(861, 192);
             this.tabControl1.TabIndex = 18;
             // 
             // tabPage1
@@ -103,7 +103,7 @@ namespace RFID_final
             this.tabPage1.Location = new System.Drawing.Point(4, 28);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(853, 514);
+            this.tabPage1.Size = new System.Drawing.Size(853, 160);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "註冊";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -337,6 +337,7 @@ namespace RFID_final
             this.button4.TabIndex = 21;
             this.button4.Text = "租借";
             this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.button4_Click_1);
             // 
             // button3
             // 
@@ -438,13 +439,23 @@ namespace RFID_final
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "通訊設定";
             // 
-            // textBox6
+            // label12
             // 
-            this.textBox6.Location = new System.Drawing.Point(195, 258);
-            this.textBox6.Multiline = true;
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(425, 174);
-            this.textBox6.TabIndex = 33;
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label12.Location = new System.Drawing.Point(442, 168);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(104, 24);
+            this.label12.TabIndex = 37;
+            this.label12.Text = "Baud Rate";
+            // 
+            // comboBox4
+            // 
+            this.comboBox4.FormattingEnabled = true;
+            this.comboBox4.Location = new System.Drawing.Point(446, 195);
+            this.comboBox4.Name = "comboBox4";
+            this.comboBox4.Size = new System.Drawing.Size(201, 26);
+            this.comboBox4.TabIndex = 36;
             // 
             // label11
             // 
@@ -464,23 +475,13 @@ namespace RFID_final
             this.comboBox3.Size = new System.Drawing.Size(195, 26);
             this.comboBox3.TabIndex = 34;
             // 
-            // label12
+            // textBox6
             // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label12.Location = new System.Drawing.Point(442, 168);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(104, 24);
-            this.label12.TabIndex = 37;
-            this.label12.Text = "Baud Rate";
-            // 
-            // comboBox4
-            // 
-            this.comboBox4.FormattingEnabled = true;
-            this.comboBox4.Location = new System.Drawing.Point(446, 195);
-            this.comboBox4.Name = "comboBox4";
-            this.comboBox4.Size = new System.Drawing.Size(201, 26);
-            this.comboBox4.TabIndex = 36;
+            this.textBox6.Location = new System.Drawing.Point(195, 258);
+            this.textBox6.Multiline = true;
+            this.textBox6.Name = "textBox6";
+            this.textBox6.Size = new System.Drawing.Size(425, 174);
+            this.textBox6.TabIndex = 33;
             // 
             // Form1
             // 
