@@ -32,7 +32,7 @@ namespace RFID_final
         private Thread t;
         byte[] data = new byte[6];
         private PictureBox[] pictureBoxes = new PictureBox[4];  // 存放 4 個 PictureBox
-        private bool[] isLend = new bool[4];  // 用來追蹤每個 PictureBox 當前顯示的圖片狀態
+        private bool[] isLend = { true, false, true, true };  // 用來追蹤每個 PictureBox 當前顯示的圖片狀態
 
         delegate void DisplayB(Byte data);
         delegate void DisplayS(String data);
@@ -51,10 +51,10 @@ namespace RFID_final
             "9600","19200","57600","115200"};
             comboBox2.DataSource = baudrate_card;
             comboBox4.DataSource = baudrate_bike;
-            LoadImageToPictureBox(pictureBox1, "bike.png");
-            LoadImageToPictureBox(pictureBox2, "dock.png");
-            LoadImageToPictureBox(pictureBox3, "bike.png");
-            LoadImageToPictureBox(pictureBox4, "bike.png");
+            ToggleImageForPictureBox(pictureBox1, ref isLend[0]);
+            ToggleImageForPictureBox(pictureBox2, ref isLend[1]);
+            ToggleImageForPictureBox(pictureBox3, ref isLend[2]);
+            ToggleImageForPictureBox(pictureBox4, ref isLend[3]);
         }
 
         private void button6_Click_1(object sender, EventArgs e)
@@ -180,11 +180,6 @@ namespace RFID_final
 
         }
 
-        private void button4_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
         private void progressBar1_Click(object sender, EventArgs e)
         {
 
@@ -251,9 +246,21 @@ namespace RFID_final
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button1_Click_1(object sender, EventArgs e)  //模擬Channel觸發
         {
-            ToggleImageForPictureBox(pictureBox1, ref isLend[1]);
+            ToggleImageForPictureBox(pictureBox1, ref isLend[0]);
+        }
+        private void button2_Click(object sender, EventArgs e) 
+        {
+            ToggleImageForPictureBox(pictureBox2, ref isLend[1]);
+        }
+        private void button3_Click(object sender, EventArgs e)
+        {
+            ToggleImageForPictureBox(pictureBox3, ref isLend[2]);
+        }
+        private void button4_Click_1(object sender, EventArgs e)
+        {
+            ToggleImageForPictureBox(pictureBox4, ref isLend[3]);
         }
 
         private void ToggleImageForPictureBox(PictureBox pictureBox, ref bool isFirstImage)
@@ -270,6 +277,8 @@ namespace RFID_final
             // 切換布林值，讓下一次顯示另一張圖片
             isFirstImage = !isFirstImage;
         }
+
+
     }
 }
 

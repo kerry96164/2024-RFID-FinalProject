@@ -43,6 +43,10 @@ namespace RFID_final
             this.label5 = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.label16 = new System.Windows.Forms.Label();
+            this.label15 = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
             this.progressBar1 = new System.Windows.Forms.ProgressBar();
             this.button5 = new System.Windows.Forms.Button();
             this.textBox2 = new System.Windows.Forms.TextBox();
@@ -67,10 +71,6 @@ namespace RFID_final
             this.label11 = new System.Windows.Forms.Label();
             this.comboBox3 = new System.Windows.Forms.ComboBox();
             this.textBox6 = new System.Windows.Forms.TextBox();
-            this.label13 = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label15 = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -247,6 +247,43 @@ namespace RFID_final
             this.tabPage2.Text = "借還車";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Location = new System.Drawing.Point(643, 280);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(52, 18);
+            this.label16.TabIndex = 39;
+            this.label16.Text = "車柱4";
+            this.label16.Click += new System.EventHandler(this.label16_Click);
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Location = new System.Drawing.Point(407, 280);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(52, 18);
+            this.label15.TabIndex = 38;
+            this.label15.Text = "車柱3";
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Location = new System.Drawing.Point(643, 118);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(52, 18);
+            this.label14.TabIndex = 37;
+            this.label14.Text = "車柱2";
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Location = new System.Drawing.Point(407, 118);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(52, 18);
+            this.label13.TabIndex = 36;
+            this.label13.Text = "車柱1";
+            // 
             // progressBar1
             // 
             this.progressBar1.Location = new System.Drawing.Point(473, 40);
@@ -304,7 +341,7 @@ namespace RFID_final
             // 
             // pictureBox4
             // 
-            this.pictureBox4.Location = new System.Drawing.Point(436, 306);
+            this.pictureBox4.Location = new System.Drawing.Point(671, 302);
             this.pictureBox4.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox4.Name = "pictureBox4";
             this.pictureBox4.Size = new System.Drawing.Size(150, 75);
@@ -313,7 +350,7 @@ namespace RFID_final
             // 
             // pictureBox3
             // 
-            this.pictureBox3.Location = new System.Drawing.Point(671, 306);
+            this.pictureBox3.Location = new System.Drawing.Point(436, 302);
             this.pictureBox3.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(150, 75);
@@ -340,7 +377,7 @@ namespace RFID_final
             // 
             // button4
             // 
-            this.button4.Location = new System.Drawing.Point(454, 400);
+            this.button4.Location = new System.Drawing.Point(689, 400);
             this.button4.Margin = new System.Windows.Forms.Padding(4);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(112, 34);
@@ -351,17 +388,18 @@ namespace RFID_final
             // 
             // button3
             // 
-            this.button3.Location = new System.Drawing.Point(689, 400);
+            this.button3.Location = new System.Drawing.Point(454, 400);
             this.button3.Margin = new System.Windows.Forms.Padding(4);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(112, 34);
             this.button3.TabIndex = 20;
             this.button3.Text = "租借";
             this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(454, 230);
+            this.button2.Location = new System.Drawing.Point(689, 230);
             this.button2.Margin = new System.Windows.Forms.Padding(4);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(112, 34);
@@ -372,13 +410,14 @@ namespace RFID_final
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(689, 230);
+            this.button1.Location = new System.Drawing.Point(454, 230);
             this.button1.Margin = new System.Windows.Forms.Padding(4);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(112, 34);
             this.button1.TabIndex = 18;
             this.button1.Text = "租借";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click_1);
             // 
             // label4
             // 
@@ -493,43 +532,6 @@ namespace RFID_final
             this.textBox6.Name = "textBox6";
             this.textBox6.Size = new System.Drawing.Size(425, 174);
             this.textBox6.TabIndex = 33;
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(407, 118);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(52, 18);
-            this.label13.TabIndex = 36;
-            this.label13.Text = "車柱1";
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(643, 118);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(52, 18);
-            this.label14.TabIndex = 37;
-            this.label14.Text = "車柱2";
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(407, 280);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(52, 18);
-            this.label15.TabIndex = 38;
-            this.label15.Text = "車柱3";
-            // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(643, 280);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(52, 18);
-            this.label16.TabIndex = 39;
-            this.label16.Text = "車柱4";
-            this.label16.Click += new System.EventHandler(this.label16_Click);
             // 
             // Form1
             // 
