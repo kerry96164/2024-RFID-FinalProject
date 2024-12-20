@@ -29,220 +29,221 @@ namespace RFID_final
         /// </summary>
         private void InitializeComponent()
         {
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabControl_Main = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.button7 = new System.Windows.Forms.Button();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
+            this.button_SignUp_Confirm = new System.Windows.Forms.Button();
+            this.label_SignUp_Subtitle = new System.Windows.Forms.Label();
+            this.label_SignUp_Title = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.textBox5 = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
-            this.textBox4 = new System.Windows.Forms.TextBox();
+            this.textBox_SignUp_Email = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.textBox_SignUp_Phone = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.textBox_SignUp_Name = new System.Windows.Forms.TextBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.label16 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
-            this.button5 = new System.Windows.Forms.Button();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.button_Clear = new System.Windows.Forms.Button();
+            this.textBox_RentLog = new System.Windows.Forms.TextBox();
+            this.label_Station_Name = new System.Windows.Forms.Label();
+            this.label_Main_Title = new System.Windows.Forms.Label();
+            this.pictureBox_Dock_4 = new System.Windows.Forms.PictureBox();
+            this.pictureBox_Dock_3 = new System.Windows.Forms.PictureBox();
+            this.pictureBox_Dock_2 = new System.Windows.Forms.PictureBox();
+            this.pictureBox_Dock_1 = new System.Windows.Forms.PictureBox();
+            this.button_Dock_4 = new System.Windows.Forms.Button();
+            this.button_Dock_3 = new System.Windows.Forms.Button();
+            this.button_Dock_2 = new System.Windows.Forms.Button();
+            this.button_Dock_1 = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.comboBox_Card_BaudRate = new System.Windows.Forms.ComboBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.button6 = new System.Windows.Forms.Button();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.button_Station_Setting = new System.Windows.Forms.Button();
+            this.comboBox_Card_Port = new System.Windows.Forms.ComboBox();
+            this.groupBox_Station_Setting = new System.Windows.Forms.GroupBox();
+            this.comboBox_Station = new System.Windows.Forms.ComboBox();
+            this.label17 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
-            this.comboBox4 = new System.Windows.Forms.ComboBox();
+            this.comboBox_Bike_BaudRate = new System.Windows.Forms.ComboBox();
             this.label11 = new System.Windows.Forms.Label();
-            this.comboBox3 = new System.Windows.Forms.ComboBox();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.button8 = new System.Windows.Forms.Button();
-            this.tabControl1.SuspendLayout();
+            this.comboBox_Bike_Port = new System.Windows.Forms.ComboBox();
+            this.textBox_Station_Setting = new System.Windows.Forms.TextBox();
+            this.button_Unregister = new System.Windows.Forms.Button();
+            this.tabControl_Main.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Dock_4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Dock_3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Dock_2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Dock_1)).BeginInit();
+            this.groupBox_Station_Setting.SuspendLayout();
             this.SuspendLayout();
             // 
-            // tabControl1
+            // tabControl_Main
             // 
-            this.tabControl1.Controls.Add(this.tabPage1);
-            this.tabControl1.Controls.Add(this.tabPage2);
-            this.tabControl1.Location = new System.Drawing.Point(2, 12);
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(861, 546);
-            this.tabControl1.TabIndex = 18;
+            this.tabControl_Main.Controls.Add(this.tabPage1);
+            this.tabControl_Main.Controls.Add(this.tabPage2);
+            this.tabControl_Main.Location = new System.Drawing.Point(1, 4);
+            this.tabControl_Main.Margin = new System.Windows.Forms.Padding(2);
+            this.tabControl_Main.Name = "tabControl_Main";
+            this.tabControl_Main.SelectedIndex = 0;
+            this.tabControl_Main.Size = new System.Drawing.Size(582, 364);
+            this.tabControl_Main.TabIndex = 18;
             // 
             // tabPage1
             // 
-            this.tabPage1.Controls.Add(this.button7);
-            this.tabPage1.Controls.Add(this.label10);
-            this.tabPage1.Controls.Add(this.label9);
+            this.tabPage1.Controls.Add(this.button_SignUp_Confirm);
+            this.tabPage1.Controls.Add(this.label_SignUp_Subtitle);
+            this.tabPage1.Controls.Add(this.label_SignUp_Title);
             this.tabPage1.Controls.Add(this.label8);
-            this.tabPage1.Controls.Add(this.textBox5);
             this.tabPage1.Controls.Add(this.label7);
-            this.tabPage1.Controls.Add(this.textBox4);
+            this.tabPage1.Controls.Add(this.textBox_SignUp_Email);
             this.tabPage1.Controls.Add(this.label6);
-            this.tabPage1.Controls.Add(this.textBox3);
+            this.tabPage1.Controls.Add(this.textBox_SignUp_Phone);
             this.tabPage1.Controls.Add(this.label5);
-            this.tabPage1.Controls.Add(this.textBox1);
-            this.tabPage1.Location = new System.Drawing.Point(4, 28);
+            this.tabPage1.Controls.Add(this.textBox_SignUp_Name);
+            this.tabPage1.Location = new System.Drawing.Point(4, 22);
+            this.tabPage1.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(853, 514);
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(2);
+            this.tabPage1.Size = new System.Drawing.Size(574, 338);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "註冊";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
-            // button7
+            // button_SignUp_Confirm
             // 
-            this.button7.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.button7.Location = new System.Drawing.Point(547, 452);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(102, 43);
-            this.button7.TabIndex = 28;
-            this.button7.Text = "送出";
-            this.button7.UseVisualStyleBackColor = true;
-            this.button7.Click += new System.EventHandler(this.button7_Click);
+            this.button_SignUp_Confirm.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.button_SignUp_Confirm.Location = new System.Drawing.Point(360, 274);
+            this.button_SignUp_Confirm.Margin = new System.Windows.Forms.Padding(2);
+            this.button_SignUp_Confirm.Name = "button_SignUp_Confirm";
+            this.button_SignUp_Confirm.Size = new System.Drawing.Size(68, 29);
+            this.button_SignUp_Confirm.TabIndex = 28;
+            this.button_SignUp_Confirm.Text = "送出";
+            this.button_SignUp_Confirm.UseVisualStyleBackColor = true;
+            this.button_SignUp_Confirm.Click += new System.EventHandler(this.Button_SignUp_Confirm_Click);
             // 
-            // label10
+            // label_SignUp_Subtitle
             // 
-            this.label10.AutoSize = true;
-            this.label10.Enabled = false;
-            this.label10.Font = new System.Drawing.Font("新細明體", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label10.Location = new System.Drawing.Point(72, 248);
-            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(274, 36);
-            this.label10.TabIndex = 27;
-            this.label10.Text = "自行車租借系統";
+            this.label_SignUp_Subtitle.AutoSize = true;
+            this.label_SignUp_Subtitle.Font = new System.Drawing.Font("新細明體", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label_SignUp_Subtitle.ForeColor = System.Drawing.SystemColors.ControlDark;
+            this.label_SignUp_Subtitle.Location = new System.Drawing.Point(48, 165);
+            this.label_SignUp_Subtitle.Name = "label_SignUp_Subtitle";
+            this.label_SignUp_Subtitle.Size = new System.Drawing.Size(185, 24);
+            this.label_SignUp_Subtitle.TabIndex = 27;
+            this.label_SignUp_Subtitle.Text = "自行車租借系統";
             // 
-            // label9
+            // label_SignUp_Title
             // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("新細明體", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Location = new System.Drawing.Point(122, 148);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(176, 72);
-            this.label9.TabIndex = 8;
-            this.label9.Text = "註冊";
+            this.label_SignUp_Title.AutoSize = true;
+            this.label_SignUp_Title.Font = new System.Drawing.Font("新細明體", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label_SignUp_Title.ForeColor = System.Drawing.Color.Black;
+            this.label_SignUp_Title.Location = new System.Drawing.Point(81, 99);
+            this.label_SignUp_Title.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label_SignUp_Title.Name = "label_SignUp_Title";
+            this.label_SignUp_Title.Size = new System.Drawing.Size(118, 48);
+            this.label_SignUp_Title.TabIndex = 8;
+            this.label_SignUp_Title.Text = "註冊";
             // 
             // label8
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label8.Location = new System.Drawing.Point(470, 318);
+            this.label8.Location = new System.Drawing.Point(314, 251);
+            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(146, 24);
+            this.label8.Size = new System.Drawing.Size(168, 16);
             this.label8.TabIndex = 7;
-            this.label8.Text = "註冊卡片UID";
-            // 
-            // textBox5
-            // 
-            this.textBox5.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox5.Location = new System.Drawing.Point(476, 358);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(269, 36);
-            this.textBox5.TabIndex = 6;
+            this.label8.Text = "請先將卡片置於感應區";
             // 
             // label7
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label7.Location = new System.Drawing.Point(476, 215);
+            this.label7.Location = new System.Drawing.Point(314, 185);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(64, 24);
+            this.label7.Size = new System.Drawing.Size(44, 16);
             this.label7.TabIndex = 5;
             this.label7.Text = "Email";
-            this.label7.Click += new System.EventHandler(this.label7_Click);
             // 
-            // textBox4
+            // textBox_SignUp_Email
             // 
-            this.textBox4.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox4.Location = new System.Drawing.Point(476, 252);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(269, 36);
-            this.textBox4.TabIndex = 4;
-            this.textBox4.TextChanged += new System.EventHandler(this.textBox4_TextChanged);
+            this.textBox_SignUp_Email.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.textBox_SignUp_Email.Location = new System.Drawing.Point(317, 203);
+            this.textBox_SignUp_Email.Margin = new System.Windows.Forms.Padding(2);
+            this.textBox_SignUp_Email.Name = "textBox_SignUp_Email";
+            this.textBox_SignUp_Email.Size = new System.Drawing.Size(181, 27);
+            this.textBox_SignUp_Email.TabIndex = 4;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label6.Location = new System.Drawing.Point(470, 119);
+            this.label6.Location = new System.Drawing.Point(314, 116);
+            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(106, 24);
+            this.label6.Size = new System.Drawing.Size(72, 16);
             this.label6.TabIndex = 3;
             this.label6.Text = "行動電話";
             // 
-            // textBox3
+            // textBox_SignUp_Phone
             // 
-            this.textBox3.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox3.Location = new System.Drawing.Point(474, 156);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(269, 36);
-            this.textBox3.TabIndex = 2;
+            this.textBox_SignUp_Phone.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.textBox_SignUp_Phone.Location = new System.Drawing.Point(316, 139);
+            this.textBox_SignUp_Phone.Margin = new System.Windows.Forms.Padding(2);
+            this.textBox_SignUp_Phone.Name = "textBox_SignUp_Phone";
+            this.textBox_SignUp_Phone.Size = new System.Drawing.Size(181, 27);
+            this.textBox_SignUp_Phone.TabIndex = 2;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label5.Location = new System.Drawing.Point(476, 21);
+            this.label5.Location = new System.Drawing.Point(314, 54);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(58, 24);
+            this.label5.Size = new System.Drawing.Size(40, 16);
             this.label5.TabIndex = 1;
             this.label5.Text = "姓名";
             // 
-            // textBox1
+            // textBox_SignUp_Name
             // 
-            this.textBox1.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.textBox1.Location = new System.Drawing.Point(476, 58);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(269, 36);
-            this.textBox1.TabIndex = 0;
+            this.textBox_SignUp_Name.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.textBox_SignUp_Name.Location = new System.Drawing.Point(317, 74);
+            this.textBox_SignUp_Name.Margin = new System.Windows.Forms.Padding(2);
+            this.textBox_SignUp_Name.Name = "textBox_SignUp_Name";
+            this.textBox_SignUp_Name.Size = new System.Drawing.Size(181, 27);
+            this.textBox_SignUp_Name.TabIndex = 0;
             // 
             // tabPage2
             // 
-            this.tabPage2.Controls.Add(this.button8);
+            this.tabPage2.Controls.Add(this.button_Unregister);
             this.tabPage2.Controls.Add(this.label16);
             this.tabPage2.Controls.Add(this.label15);
             this.tabPage2.Controls.Add(this.label14);
             this.tabPage2.Controls.Add(this.label13);
-            this.tabPage2.Controls.Add(this.button5);
-            this.tabPage2.Controls.Add(this.textBox2);
-            this.tabPage2.Controls.Add(this.label2);
-            this.tabPage2.Controls.Add(this.label1);
-            this.tabPage2.Controls.Add(this.pictureBox4);
-            this.tabPage2.Controls.Add(this.pictureBox3);
-            this.tabPage2.Controls.Add(this.pictureBox2);
-            this.tabPage2.Controls.Add(this.pictureBox1);
-            this.tabPage2.Controls.Add(this.button4);
-            this.tabPage2.Controls.Add(this.button3);
-            this.tabPage2.Controls.Add(this.button2);
-            this.tabPage2.Controls.Add(this.button1);
-            this.tabPage2.Location = new System.Drawing.Point(4, 28);
+            this.tabPage2.Controls.Add(this.button_Clear);
+            this.tabPage2.Controls.Add(this.textBox_RentLog);
+            this.tabPage2.Controls.Add(this.label_Station_Name);
+            this.tabPage2.Controls.Add(this.label_Main_Title);
+            this.tabPage2.Controls.Add(this.pictureBox_Dock_4);
+            this.tabPage2.Controls.Add(this.pictureBox_Dock_3);
+            this.tabPage2.Controls.Add(this.pictureBox_Dock_2);
+            this.tabPage2.Controls.Add(this.pictureBox_Dock_1);
+            this.tabPage2.Controls.Add(this.button_Dock_4);
+            this.tabPage2.Controls.Add(this.button_Dock_3);
+            this.tabPage2.Controls.Add(this.button_Dock_2);
+            this.tabPage2.Controls.Add(this.button_Dock_1);
+            this.tabPage2.Location = new System.Drawing.Point(4, 22);
+            this.tabPage2.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(853, 220);
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(2);
+            this.tabPage2.Size = new System.Drawing.Size(574, 338);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "借還車";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -250,362 +251,383 @@ namespace RFID_final
             // label16
             // 
             this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(643, 280);
+            this.label16.Location = new System.Drawing.Point(429, 187);
+            this.label16.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(52, 18);
+            this.label16.Size = new System.Drawing.Size(35, 12);
             this.label16.TabIndex = 39;
             this.label16.Text = "車柱4";
-            this.label16.Click += new System.EventHandler(this.label16_Click);
             // 
             // label15
             // 
             this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(407, 280);
+            this.label15.Location = new System.Drawing.Point(271, 187);
+            this.label15.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(52, 18);
+            this.label15.Size = new System.Drawing.Size(35, 12);
             this.label15.TabIndex = 38;
             this.label15.Text = "車柱3";
             // 
             // label14
             // 
             this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(643, 118);
+            this.label14.Location = new System.Drawing.Point(429, 79);
+            this.label14.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(52, 18);
+            this.label14.Size = new System.Drawing.Size(35, 12);
             this.label14.TabIndex = 37;
             this.label14.Text = "車柱2";
             // 
             // label13
             // 
             this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(407, 118);
+            this.label13.Location = new System.Drawing.Point(271, 79);
+            this.label13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(52, 18);
+            this.label13.Size = new System.Drawing.Size(35, 12);
             this.label13.TabIndex = 36;
             this.label13.Text = "車柱1";
             // 
-            // button5
+            // button_Clear
             // 
-            this.button5.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.button5.Location = new System.Drawing.Point(98, 446);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(180, 43);
-            this.button5.TabIndex = 34;
-            this.button5.Text = "Clear TextBox\r\n";
-            this.button5.UseVisualStyleBackColor = true;
-            this.button5.Click += new System.EventHandler(this.button5_Click);
+            this.button_Clear.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.button_Clear.Location = new System.Drawing.Point(65, 297);
+            this.button_Clear.Margin = new System.Windows.Forms.Padding(2);
+            this.button_Clear.Name = "button_Clear";
+            this.button_Clear.Size = new System.Drawing.Size(120, 29);
+            this.button_Clear.TabIndex = 34;
+            this.button_Clear.Text = "Clear TextBox\r\n";
+            this.button_Clear.UseVisualStyleBackColor = true;
+            this.button_Clear.Click += new System.EventHandler(this.Button_Clear_Click);
             // 
-            // textBox2
+            // textBox_RentLog
             // 
-            this.textBox2.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.textBox2.Location = new System.Drawing.Point(30, 140);
-            this.textBox2.Margin = new System.Windows.Forms.Padding(4);
-            this.textBox2.Multiline = true;
-            this.textBox2.Name = "textBox2";
-            this.textBox2.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            this.textBox2.Size = new System.Drawing.Size(356, 294);
-            this.textBox2.TabIndex = 33;
+            this.textBox_RentLog.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.textBox_RentLog.Location = new System.Drawing.Point(20, 93);
+            this.textBox_RentLog.Multiline = true;
+            this.textBox_RentLog.Name = "textBox_RentLog";
+            this.textBox_RentLog.ScrollBars = System.Windows.Forms.ScrollBars.Both;
+            this.textBox_RentLog.Size = new System.Drawing.Size(239, 197);
+            this.textBox_RentLog.TabIndex = 33;
             // 
-            // label2
+            // label_Station_Name
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label2.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.label2.Location = new System.Drawing.Point(65, 89);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(98, 24);
-            this.label2.TabIndex = 27;
-            this.label2.Text = "交大A站";
-            this.label2.Click += new System.EventHandler(this.label2_Click);
+            this.label_Station_Name.AutoSize = true;
+            this.label_Station_Name.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label_Station_Name.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.label_Station_Name.Location = new System.Drawing.Point(43, 59);
+            this.label_Station_Name.Name = "label_Station_Name";
+            this.label_Station_Name.Size = new System.Drawing.Size(67, 16);
+            this.label_Station_Name.TabIndex = 27;
+            this.label_Station_Name.Text = "交大A站";
             // 
-            // label1
+            // label_Main_Title
             // 
-            this.label1.AutoSize = true;
-            this.label1.Enabled = false;
-            this.label1.Font = new System.Drawing.Font("新細明體", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label1.Location = new System.Drawing.Point(51, 40);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(274, 36);
-            this.label1.TabIndex = 26;
-            this.label1.Text = "自行車租借系統";
+            this.label_Main_Title.AutoSize = true;
+            this.label_Main_Title.Font = new System.Drawing.Font("新細明體", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label_Main_Title.ForeColor = System.Drawing.Color.Black;
+            this.label_Main_Title.Location = new System.Drawing.Point(34, 27);
+            this.label_Main_Title.Name = "label_Main_Title";
+            this.label_Main_Title.Size = new System.Drawing.Size(185, 24);
+            this.label_Main_Title.TabIndex = 26;
+            this.label_Main_Title.Text = "自行車租借系統";
             // 
-            // pictureBox4
+            // pictureBox_Dock_4
             // 
-            this.pictureBox4.Location = new System.Drawing.Point(671, 302);
-            this.pictureBox4.Margin = new System.Windows.Forms.Padding(4);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(150, 75);
-            this.pictureBox4.TabIndex = 25;
-            this.pictureBox4.TabStop = false;
+            this.pictureBox_Dock_4.Location = new System.Drawing.Point(447, 201);
+            this.pictureBox_Dock_4.Name = "pictureBox_Dock_4";
+            this.pictureBox_Dock_4.Size = new System.Drawing.Size(100, 50);
+            this.pictureBox_Dock_4.TabIndex = 25;
+            this.pictureBox_Dock_4.TabStop = false;
             // 
-            // pictureBox3
+            // pictureBox_Dock_3
             // 
-            this.pictureBox3.Location = new System.Drawing.Point(436, 302);
-            this.pictureBox3.Margin = new System.Windows.Forms.Padding(4);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(150, 75);
-            this.pictureBox3.TabIndex = 24;
-            this.pictureBox3.TabStop = false;
+            this.pictureBox_Dock_3.Location = new System.Drawing.Point(291, 201);
+            this.pictureBox_Dock_3.Name = "pictureBox_Dock_3";
+            this.pictureBox_Dock_3.Size = new System.Drawing.Size(100, 50);
+            this.pictureBox_Dock_3.TabIndex = 24;
+            this.pictureBox_Dock_3.TabStop = false;
             // 
-            // pictureBox2
+            // pictureBox_Dock_2
             // 
-            this.pictureBox2.Location = new System.Drawing.Point(671, 140);
-            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(150, 75);
-            this.pictureBox2.TabIndex = 23;
-            this.pictureBox2.TabStop = false;
+            this.pictureBox_Dock_2.Location = new System.Drawing.Point(447, 93);
+            this.pictureBox_Dock_2.Name = "pictureBox_Dock_2";
+            this.pictureBox_Dock_2.Size = new System.Drawing.Size(100, 50);
+            this.pictureBox_Dock_2.TabIndex = 23;
+            this.pictureBox_Dock_2.TabStop = false;
             // 
-            // pictureBox1
+            // pictureBox_Dock_1
             // 
-            this.pictureBox1.Location = new System.Drawing.Point(436, 140);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(150, 75);
-            this.pictureBox1.TabIndex = 22;
-            this.pictureBox1.TabStop = false;
+            this.pictureBox_Dock_1.Location = new System.Drawing.Point(291, 93);
+            this.pictureBox_Dock_1.Name = "pictureBox_Dock_1";
+            this.pictureBox_Dock_1.Size = new System.Drawing.Size(100, 50);
+            this.pictureBox_Dock_1.TabIndex = 22;
+            this.pictureBox_Dock_1.TabStop = false;
             // 
-            // button4
+            // button_Dock_4
             // 
-            this.button4.Location = new System.Drawing.Point(689, 400);
-            this.button4.Margin = new System.Windows.Forms.Padding(4);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(112, 34);
-            this.button4.TabIndex = 21;
-            this.button4.Text = "租借";
-            this.button4.UseVisualStyleBackColor = true;
-            this.button4.Click += new System.EventHandler(this.button4_Click_1);
+            this.button_Dock_4.Location = new System.Drawing.Point(459, 267);
+            this.button_Dock_4.Name = "button_Dock_4";
+            this.button_Dock_4.Size = new System.Drawing.Size(75, 23);
+            this.button_Dock_4.TabIndex = 21;
+            this.button_Dock_4.Text = "租借";
+            this.button_Dock_4.UseVisualStyleBackColor = true;
+            this.button_Dock_4.Click += new System.EventHandler(this.Button_Dock_4_Click);
             // 
-            // button3
+            // button_Dock_3
             // 
-            this.button3.Location = new System.Drawing.Point(454, 400);
-            this.button3.Margin = new System.Windows.Forms.Padding(4);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(112, 34);
-            this.button3.TabIndex = 20;
-            this.button3.Text = "租借";
-            this.button3.UseVisualStyleBackColor = true;
-            this.button3.Click += new System.EventHandler(this.button3_Click);
+            this.button_Dock_3.Location = new System.Drawing.Point(303, 267);
+            this.button_Dock_3.Name = "button_Dock_3";
+            this.button_Dock_3.Size = new System.Drawing.Size(75, 23);
+            this.button_Dock_3.TabIndex = 20;
+            this.button_Dock_3.Text = "租借";
+            this.button_Dock_3.UseVisualStyleBackColor = true;
+            this.button_Dock_3.Click += new System.EventHandler(this.Button_Dock_3_Click);
             // 
-            // button2
+            // button_Dock_2
             // 
-            this.button2.Location = new System.Drawing.Point(689, 230);
-            this.button2.Margin = new System.Windows.Forms.Padding(4);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(112, 34);
-            this.button2.TabIndex = 19;
-            this.button2.Text = "租借";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
+            this.button_Dock_2.Location = new System.Drawing.Point(459, 153);
+            this.button_Dock_2.Name = "button_Dock_2";
+            this.button_Dock_2.Size = new System.Drawing.Size(75, 23);
+            this.button_Dock_2.TabIndex = 19;
+            this.button_Dock_2.Text = "租借";
+            this.button_Dock_2.UseVisualStyleBackColor = true;
+            this.button_Dock_2.Click += new System.EventHandler(this.Button_Dock_2_Click);
             // 
-            // button1
+            // button_Dock_1
             // 
-            this.button1.Location = new System.Drawing.Point(454, 230);
-            this.button1.Margin = new System.Windows.Forms.Padding(4);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(112, 34);
-            this.button1.TabIndex = 18;
-            this.button1.Text = "租借";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click_1);
+            this.button_Dock_1.Location = new System.Drawing.Point(303, 153);
+            this.button_Dock_1.Name = "button_Dock_1";
+            this.button_Dock_1.Size = new System.Drawing.Size(75, 23);
+            this.button_Dock_1.TabIndex = 18;
+            this.button_Dock_1.Text = "租借";
+            this.button_Dock_1.UseVisualStyleBackColor = true;
+            this.button_Dock_1.Click += new System.EventHandler(this.Button_Dock_1_Click);
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label4.Location = new System.Drawing.Point(442, 85);
+            this.label4.Location = new System.Drawing.Point(220, 209);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(172, 24);
+            this.label4.Size = new System.Drawing.Size(66, 16);
             this.label4.TabIndex = 32;
-            this.label4.Text = "Port Name (Bike)\n";
-            this.label4.Click += new System.EventHandler(this.label4_Click);
+            this.label4.Text = "Bike Port";
             // 
-            // comboBox2
+            // comboBox_Card_BaudRate
             // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(149, 195);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(201, 26);
-            this.comboBox2.TabIndex = 31;
-            this.comboBox2.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
+            this.comboBox_Card_BaudRate.FormattingEnabled = true;
+            this.comboBox_Card_BaudRate.Location = new System.Drawing.Point(398, 156);
+            this.comboBox_Card_BaudRate.Margin = new System.Windows.Forms.Padding(2);
+            this.comboBox_Card_BaudRate.Name = "comboBox_Card_BaudRate";
+            this.comboBox_Card_BaudRate.Size = new System.Drawing.Size(135, 20);
+            this.comboBox_Card_BaudRate.TabIndex = 31;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label3.Location = new System.Drawing.Point(155, 85);
+            this.label3.Location = new System.Drawing.Point(220, 138);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(174, 24);
+            this.label3.Size = new System.Drawing.Size(67, 16);
             this.label3.TabIndex = 30;
-            this.label3.Text = "Port Name (Card)";
-            this.label3.Click += new System.EventHandler(this.label3_Click);
+            this.label3.Text = "Card Port";
             // 
-            // button6
+            // button_Station_Setting
             // 
-            this.button6.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.button6.Location = new System.Drawing.Point(331, 452);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(132, 36);
-            this.button6.TabIndex = 29;
-            this.button6.Text = "Open Port\r\n";
-            this.button6.UseVisualStyleBackColor = true;
-            this.button6.Click += new System.EventHandler(this.button6_Click_1);
+            this.button_Station_Setting.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.button_Station_Setting.Location = new System.Drawing.Point(467, 289);
+            this.button_Station_Setting.Margin = new System.Windows.Forms.Padding(2);
+            this.button_Station_Setting.Name = "button_Station_Setting";
+            this.button_Station_Setting.Size = new System.Drawing.Size(88, 36);
+            this.button_Station_Setting.TabIndex = 29;
+            this.button_Station_Setting.Text = "設定完成\n";
+            this.button_Station_Setting.UseVisualStyleBackColor = true;
+            this.button_Station_Setting.Click += new System.EventHandler(this.Button_Station_Setting_Click);
             // 
-            // comboBox1
+            // comboBox_Card_Port
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(149, 121);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(197, 26);
-            this.comboBox1.TabIndex = 28;
-            this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+            this.comboBox_Card_Port.DropDownWidth = 135;
+            this.comboBox_Card_Port.FormattingEnabled = true;
+            this.comboBox_Card_Port.Location = new System.Drawing.Point(223, 156);
+            this.comboBox_Card_Port.Margin = new System.Windows.Forms.Padding(2);
+            this.comboBox_Card_Port.Name = "comboBox_Card_Port";
+            this.comboBox_Card_Port.Size = new System.Drawing.Size(135, 20);
+            this.comboBox_Card_Port.TabIndex = 28;
             // 
-            // groupBox1
+            // groupBox_Station_Setting
             // 
-            this.groupBox1.Controls.Add(this.label12);
-            this.groupBox1.Controls.Add(this.comboBox4);
-            this.groupBox1.Controls.Add(this.label11);
-            this.groupBox1.Controls.Add(this.comboBox3);
-            this.groupBox1.Controls.Add(this.textBox6);
-            this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.label4);
-            this.groupBox1.Controls.Add(this.button6);
-            this.groupBox1.Controls.Add(this.comboBox1);
-            this.groupBox1.Controls.Add(this.comboBox2);
-            this.groupBox1.Location = new System.Drawing.Point(2, 12);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(873, 546);
-            this.groupBox1.TabIndex = 33;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "通訊設定";
+            this.groupBox_Station_Setting.Controls.Add(this.comboBox_Station);
+            this.groupBox_Station_Setting.Controls.Add(this.label17);
+            this.groupBox_Station_Setting.Controls.Add(this.label12);
+            this.groupBox_Station_Setting.Controls.Add(this.comboBox_Bike_BaudRate);
+            this.groupBox_Station_Setting.Controls.Add(this.label11);
+            this.groupBox_Station_Setting.Controls.Add(this.comboBox_Bike_Port);
+            this.groupBox_Station_Setting.Controls.Add(this.textBox_Station_Setting);
+            this.groupBox_Station_Setting.Controls.Add(this.label3);
+            this.groupBox_Station_Setting.Controls.Add(this.label4);
+            this.groupBox_Station_Setting.Controls.Add(this.button_Station_Setting);
+            this.groupBox_Station_Setting.Controls.Add(this.comboBox_Card_Port);
+            this.groupBox_Station_Setting.Controls.Add(this.comboBox_Card_BaudRate);
+            this.groupBox_Station_Setting.Location = new System.Drawing.Point(1, 4);
+            this.groupBox_Station_Setting.Margin = new System.Windows.Forms.Padding(2);
+            this.groupBox_Station_Setting.Name = "groupBox_Station_Setting";
+            this.groupBox_Station_Setting.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox_Station_Setting.Size = new System.Drawing.Size(582, 368);
+            this.groupBox_Station_Setting.TabIndex = 33;
+            this.groupBox_Station_Setting.TabStop = false;
+            this.groupBox_Station_Setting.Text = "站點設定";
+            // 
+            // comboBox_Station
+            // 
+            this.comboBox_Station.FormattingEnabled = true;
+            this.comboBox_Station.Location = new System.Drawing.Point(223, 88);
+            this.comboBox_Station.Name = "comboBox_Station";
+            this.comboBox_Station.Size = new System.Drawing.Size(135, 20);
+            this.comboBox_Station.TabIndex = 39;
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("新細明體", 12F);
+            this.label17.Location = new System.Drawing.Point(220, 69);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(72, 16);
+            this.label17.TabIndex = 38;
+            this.label17.Text = "選擇站點";
             // 
             // label12
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label12.Location = new System.Drawing.Point(442, 168);
+            this.label12.Location = new System.Drawing.Point(395, 209);
+            this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(104, 24);
+            this.label12.Size = new System.Drawing.Size(106, 16);
             this.label12.TabIndex = 37;
-            this.label12.Text = "Baud Rate";
+            this.label12.Text = "Bike Baud Rate";
             // 
-            // comboBox4
+            // comboBox_Bike_BaudRate
             // 
-            this.comboBox4.FormattingEnabled = true;
-            this.comboBox4.Location = new System.Drawing.Point(446, 195);
-            this.comboBox4.Name = "comboBox4";
-            this.comboBox4.Size = new System.Drawing.Size(201, 26);
-            this.comboBox4.TabIndex = 36;
+            this.comboBox_Bike_BaudRate.FormattingEnabled = true;
+            this.comboBox_Bike_BaudRate.Location = new System.Drawing.Point(398, 227);
+            this.comboBox_Bike_BaudRate.Margin = new System.Windows.Forms.Padding(2);
+            this.comboBox_Bike_BaudRate.Name = "comboBox_Bike_BaudRate";
+            this.comboBox_Bike_BaudRate.Size = new System.Drawing.Size(135, 20);
+            this.comboBox_Bike_BaudRate.TabIndex = 36;
             // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label11.Location = new System.Drawing.Point(155, 168);
+            this.label11.Location = new System.Drawing.Point(395, 138);
+            this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(104, 24);
+            this.label11.Size = new System.Drawing.Size(107, 16);
             this.label11.TabIndex = 35;
-            this.label11.Text = "Baud Rate";
+            this.label11.Text = "Card Baud Rate";
             // 
-            // comboBox3
+            // comboBox_Bike_Port
             // 
-            this.comboBox3.FormattingEnabled = true;
-            this.comboBox3.Location = new System.Drawing.Point(446, 121);
-            this.comboBox3.Name = "comboBox3";
-            this.comboBox3.Size = new System.Drawing.Size(195, 26);
-            this.comboBox3.TabIndex = 34;
+            this.comboBox_Bike_Port.FormattingEnabled = true;
+            this.comboBox_Bike_Port.Location = new System.Drawing.Point(223, 227);
+            this.comboBox_Bike_Port.Margin = new System.Windows.Forms.Padding(2);
+            this.comboBox_Bike_Port.Name = "comboBox_Bike_Port";
+            this.comboBox_Bike_Port.Size = new System.Drawing.Size(135, 20);
+            this.comboBox_Bike_Port.TabIndex = 34;
             // 
-            // textBox6
+            // textBox_Station_Setting
             // 
-            this.textBox6.Location = new System.Drawing.Point(195, 258);
-            this.textBox6.Multiline = true;
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(425, 174);
-            this.textBox6.TabIndex = 33;
+            this.textBox_Station_Setting.Location = new System.Drawing.Point(10, 32);
+            this.textBox_Station_Setting.Margin = new System.Windows.Forms.Padding(2);
+            this.textBox_Station_Setting.Multiline = true;
+            this.textBox_Station_Setting.Name = "textBox_Station_Setting";
+            this.textBox_Station_Setting.Size = new System.Drawing.Size(183, 293);
+            this.textBox_Station_Setting.TabIndex = 33;
             // 
-            // button8
+            // button_Unregister
             // 
-            this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button8.Font = new System.Drawing.Font("新細明體", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.button8.Location = new System.Drawing.Point(701, 40);
-            this.button8.Margin = new System.Windows.Forms.Padding(4);
-            this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(100, 43);
-            this.button8.TabIndex = 40;
-            this.button8.Text = "返回設定";
-            this.button8.UseVisualStyleBackColor = true;
-            this.button8.Click += new System.EventHandler(this.button8_Click);
+            this.button_Unregister.Location = new System.Drawing.Point(496, 5);
+            this.button_Unregister.Name = "button_Unregister";
+            this.button_Unregister.Size = new System.Drawing.Size(75, 23);
+            this.button_Unregister.TabIndex = 40;
+            this.button_Unregister.Text = "卡片清除";
+            this.button_Unregister.UseVisualStyleBackColor = true;
+            this.button_Unregister.Click += new System.EventHandler(this.Button_Unregister_Click);
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 18F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(870, 560);
-            this.Controls.Add(this.tabControl1);
-            this.Controls.Add(this.groupBox1);
+            this.ClientSize = new System.Drawing.Size(580, 373);
+            this.Controls.Add(this.tabControl_Main);
+            this.Controls.Add(this.groupBox_Station_Setting);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "自行車租借系統";
             this.Load += new System.EventHandler(this.Form1_Load);
-            this.tabControl1.ResumeLayout(false);
+            this.tabControl_Main.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Dock_4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Dock_3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Dock_2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Dock_1)).EndInit();
+            this.groupBox_Station_Setting.ResumeLayout(false);
+            this.groupBox_Station_Setting.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabControl tabControl_Main;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.Button button_Clear;
+        private System.Windows.Forms.TextBox textBox_RentLog;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.ComboBox comboBox2;
+        private System.Windows.Forms.ComboBox comboBox_Card_BaudRate;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button button6;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.PictureBox pictureBox4;
-        private System.Windows.Forms.PictureBox pictureBox3;
-        private System.Windows.Forms.PictureBox pictureBox2;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button button_Station_Setting;
+        private System.Windows.Forms.ComboBox comboBox_Card_Port;
+        private System.Windows.Forms.Label label_Station_Name;
+        private System.Windows.Forms.Label label_Main_Title;
+        private System.Windows.Forms.PictureBox pictureBox_Dock_4;
+        private System.Windows.Forms.PictureBox pictureBox_Dock_3;
+        private System.Windows.Forms.PictureBox pictureBox_Dock_2;
+        private System.Windows.Forms.PictureBox pictureBox_Dock_1;
+        private System.Windows.Forms.Button button_Dock_4;
+        private System.Windows.Forms.Button button_Dock_3;
+        private System.Windows.Forms.Button button_Dock_2;
+        private System.Windows.Forms.Button button_Dock_1;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.TextBox textBox_SignUp_Email;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Button button7;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.TextBox textBox_SignUp_Phone;
+        private System.Windows.Forms.Button button_SignUp_Confirm;
+        private System.Windows.Forms.Label label_SignUp_Subtitle;
+        private System.Windows.Forms.Label label_SignUp_Title;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.TextBox textBox5;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.TextBox textBox_SignUp_Name;
+        private System.Windows.Forms.GroupBox groupBox_Station_Setting;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.ComboBox comboBox3;
-        private System.Windows.Forms.TextBox textBox6;
+        private System.Windows.Forms.ComboBox comboBox_Bike_Port;
+        private System.Windows.Forms.TextBox textBox_Station_Setting;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.ComboBox comboBox4;
+        private System.Windows.Forms.ComboBox comboBox_Bike_BaudRate;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Button button8;
+        private System.Windows.Forms.ComboBox comboBox_Station;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Button button_Unregister;
     }
 }
 

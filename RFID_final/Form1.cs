@@ -17,22 +17,30 @@ namespace RFID_final
 {
     public partial class Form1 : Form
     {
-        static SerialPort serialPort1; // 卡片用Port1
-        static SerialPort serialPort2; // 車柱用Port2
+        static SerialPort serialPort_card; // 卡片用Port1
+        static SerialPort serialPort_car; // 車柱用Port2
+        static byte[] station_id = new byte[2]; // 站點ID
+        static byte[][] stasion_id_list =
+        { 
+            new byte[] { 0x0A, 0x01 }, // 交大A站
+            new byte[] { 0x0B, 0x02 }, // 交大B站
+            new byte[] { 0x0C, 0x03 }, // 交大C站
+            new byte[] { 0x0D, 0x04 }  // 交大D站
+        };
+
         public Form1()
         {
             InitializeComponent();
-            serialPort1 = new SerialPort();
-            serialPort2 = new SerialPort();
+            serialPort_card = new SerialPort();
+            serialPort_car = new SerialPort();
 
-            groupBox1.Show();
-            tabControl1.Visible = false;
+            groupBox_Station_Setting.Show();
+            tabControl_Main.Visible = false;
         }
 
-        private Thread t;
-        byte[] data = new byte[6];
-        private PictureBox[] pictureBoxes = new PictureBox[4];  // 存放 4 個 PictureBox
-        private bool[] isLend = { false, true, false, false };  // 用來追蹤每個 PictureBox 當前顯示的圖片狀態
+
+        private bool[] hasBike = { false, true, true, false };  // 用來追蹤每個 PictureBox 當前顯示的圖片狀態
+        string[] station_name = new string[] { "交大A站", "交大B站", "交大C站", "交大D站" };
 
         delegate void DisplayB(Byte data);
         delegate void DisplayS(String data);
@@ -44,158 +52,228 @@ namespace RFID_final
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            string[] serialitems = SerialPort.GetPortNames();
-            comboBox1.DataSource = serialitems;
-            comboBox3.DataSource = serialitems;
+            
+            
+            comboBox_Station.DataSource = station_name;
+
+            string[] serialitems_card = SerialPort.GetPortNames();
+            string[] serialitems_bike = SerialPort.GetPortNames();
+            comboBox_Card_Port.DataSource = serialitems_card;
+            comboBox_Bike_Port.DataSource = serialitems_bike;
             string[] baudrate_card = new string[] {"1200","2400","4800",
             "9600","19200","57600","115200"};
             string[] baudrate_bike = new string[] {"1200","2400","4800",
             "9600","19200","57600","115200"};
-            comboBox2.DataSource = baudrate_card;
-            comboBox4.DataSource = baudrate_bike;
-            LoadImageToPictureBox(pictureBox1, "bike.png");
-            LoadImageToPictureBox(pictureBox2, "dock.png");
-            LoadImageToPictureBox(pictureBox3, "bike.png");
-            LoadImageToPictureBox(pictureBox4, "bike.png");
-
+            comboBox_Card_BaudRate.DataSource = baudrate_card;
+            comboBox_Bike_BaudRate.DataSource = baudrate_bike;
+            comboBox_Card_BaudRate.SelectedItem = "19200";   // 友鵬預設
+            comboBox_Bike_BaudRate.SelectedItem = "115200";  // CC2530 baudrate
+            Station_Update(); // 更新車柱圖片及按鈕文字
         }
 
-        private void button6_Click_1(object sender, EventArgs e)
+        private void Button_Station_Setting_Click(object sender, EventArgs e)
         {
-            try
+            if (comboBox_Card_Port.Text == "" || comboBox_Bike_Port.Text == "")
             {
-                if (comboBox1.Text == "" || comboBox3.Text == "")
-                {
-                    textBox6.Text = "Please select port settings";
-                }
-                else
-                {
-                    serialPort1.PortName = comboBox1.Text;
-                    serialPort1.BaudRate = Convert.ToInt32(comboBox2.Text);
-                    serialPort1.Open();
-
-                    serialPort2.PortName = comboBox3.Text;
-                    serialPort2.BaudRate = Convert.ToInt32(comboBox2.Text);
-                    serialPort2.Open();
-
-                    button6.Enabled = false;
-                    textBox6.Text = "";
-
-                }
-                groupBox1.Hide();
-
-                tabControl1.Visible = true;
-
+                textBox_Station_Setting.Text = "Please select Port settings";
             }
-            catch (UnauthorizedAccessException)
+            else
             {
-                textBox6.Text = "UnauthorizedAccessException";
+                try
+                {
+                    serialPort_card.PortName = comboBox_Card_Port.Text;
+                    serialPort_card.BaudRate = Convert.ToInt32(comboBox_Card_BaudRate.Text);
+                    serialPort_card.ReadTimeout = 2000;
+                    serialPort_card.Open();
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    textBox_Station_Setting.Text = "Card Port 未找到 或 正在使用";
+                    return;
+                }
+                try
+                {
+                    //serialitems_bike.PortName = comboBox3.Text;
+                    //serialitems_bike.BaudRate = Convert.ToInt32(comboBox4.Text);
+                    //serialitems_bike.ReadTimeout = 2000;
+                    //serialitems_bike.Open();
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    textBox_Station_Setting.Text = "Bike Port 未找到 或 正在使用";
+                    return;
+                }
+                // Setting Success
+                button_Station_Setting.Enabled = false;
+                label_Station_Name.Text = comboBox_Station.Text;
+                station_id = stasion_id_list[comboBox_Station.SelectedIndex];
+                tabControl_Main.SelectedIndex = 1;//借還車
+                groupBox_Station_Setting.Hide();
+                tabControl_Main.Visible = true;
             }
-
         }
 
-        private void label7_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox4_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button7_Click(object sender, EventArgs e)
+        //送出
+        private void Button_SignUp_Confirm_Click(object sender, EventArgs e)
         {
             // 檢查 TextBox 是否為空
-            string[] textBoxNames = { textBox1.Text, textBox3.Text, textBox4.Text, textBox5.Text };
-            string[] errorMessages = { "請輸入姓名再發送！", "請輸入電話再發送！", "請輸入Email再發送！", "請輸入卡片再發送！" };
-            // 使用 switch 判斷哪個 TextBox 為空
+            string[] textBoxNames = { textBox_SignUp_Name.Text, textBox_SignUp_Phone.Text, textBox_SignUp_Email.Text};
+            string[] errorMessages = { "請輸入姓名！", "請輸入電話！", "請輸入Email！"};
+            // 依序檢查所有 TextBox 是否為空
             for (int i = 0; i < textBoxNames.Length; i++)
             {
-                switch (string.IsNullOrWhiteSpace(textBoxNames[i]))
+                if (string.IsNullOrWhiteSpace(textBoxNames[i])) {
+                    AutoClosingMessageBox.Show(errorMessages[i], "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Warning, 5000);
+                    return;
+                }
+            }
+            
+            
+            // 讀取UID
+            byte[] uid_bytes = new byte[4];
+            if (Read_Card_Uid(ref uid_bytes) != 0) {
+                AutoClosingMessageBox.Show("請將卡片放置於感應區", "訊息", MessageBoxButtons.OK, MessageBoxIcon.Warning, 5000);
+                return;
+            }
+            byte[] data_bytes = new byte[4];
+
+            if (Read_Card_Block(0, ref data_bytes) != 0)
+            {
+                AutoClosingMessageBox.Show("卡片讀取失敗", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                return;
+            }
+            else if (data_bytes[0] == 0xFF) { //已註冊
+                AutoClosingMessageBox.Show("此卡片已註冊", "註冊資訊", MessageBoxButtons.OK, MessageBoxIcon.Warning, 5000);
+            }
+            else { //未註冊
+                /*
+                string messageToSend = textBox1.Text + " "      //姓名
+                                     + textBox3.Text + " "      //電話
+                                     + textBox4.Text + " "      //Email
+                                     + BitConverter.ToString(uid_bytes) + "\n";   //卡片UID
+                send_to_server(messageToSend);
+                */
+                byte[] send_bytes = new byte[4] {0xFF, 0x00, 0x00, 0x00 };
+                if (Write_Card_Block(0, send_bytes) != 0) {
+                    AutoClosingMessageBox.Show("註冊失敗(Write Error)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                }
+                else {
+                    string message = "[註冊成功]\n\n"
+                                   + "姓名：" + textBox_SignUp_Name.Text + "\n"      //姓名
+                                   + "電話：" + textBox_SignUp_Phone.Text + "\n"      //電話
+                                   + "Email：" + textBox_SignUp_Email.Text + "\n"      //Email
+                                   + "卡片UID：" + BitConverter.ToString(uid_bytes) + "\n";   //卡片UID
+                    AutoClosingMessageBox.Show(message, "註冊資訊", MessageBoxButtons.OK, MessageBoxIcon.Information, 10000);
+                }
+            }
+            // 已註冊 或 完成註冊
+            textBox_SignUp_Name.Text = "";
+            textBox_SignUp_Phone.Text = "";
+            textBox_SignUp_Email.Text = "";
+            tabControl_Main.SelectedIndex = 1;
+        }
+
+        private int Read_Card_Uid(ref byte[] uid_bytes) {
+            byte[] command = new byte[2];       //傳送TagID指令buffer
+            byte[] rec_buf = new byte[16];        //接收回傳訊息的buf
+
+            command[0] = 0x1B;
+            command[1] = 0x49; // I
+
+            Card_Serial_ctrl(command, 2, ref rec_buf, 16);
+
+            if (rec_buf[2] != 0x0F)
+            {  // Read Fail
+                return -1;
+            }
+            Array.Copy(rec_buf, 3, uid_bytes, 0, 4);
+            return 0;
+        }
+
+        private int Read_Card_Block(int index, ref byte[] buffer_bytes)
+        {
+            byte[] command = new byte[3];       //傳送TagID指令buffer
+            byte[] rec_buf = new byte[7];        //接收回傳訊息的buf
+
+            command[0] = 0x1B;
+            command[1] = 0x52; // R
+            command[2] = Convert.ToByte(index);
+
+            int maxRetry = 5;  // 設定最大重試次數
+            for (int attempt = 0; attempt < maxRetry; attempt++)
+            {
+                Card_Serial_ctrl(command, 3, ref rec_buf, 7);
+
+                if (rec_buf[2] == 0x00)  // 成功讀取
                 {
-                    case true:
-                        MessageBox.Show(errorMessages[i], "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
+                    // 成功後將資料從 rec_buf 複製到 buffer_bytes
+                    Array.Copy(rec_buf, 3, buffer_bytes, 0, 4);
+                    return 0;  // 成功
                 }
             }
 
+            // 重試達到最大次數後仍然失敗，返回錯誤碼
+            return -1;  // 讀取失敗
+        }
+
+        private int Write_Card_Block(int index, byte[] send_bytes)
+        {
+            byte[] command = new byte[7];       //傳送TagID指令buffer
+            byte[] rec_buf = new byte[7];        //接收回傳訊息的buf
+            //byte[] fail_byte = new byte[] { 0x1B, 0x05, 0x46 ,0x6E, 0x69, 0x6C, 0x21 };
+            //byte[] done_byte = new byte[] { 0x1B, 0x05, 0x44, 0x6F, 0x6E, 0x65, 0x21 };
+
+            command[0] = 0x1B;
+            command[1] = 0x57; // W
+            command[2] = Convert.ToByte(index);
+            Array.Copy(send_bytes, 0, command, 3, 4);
+
+            int maxRetry = 5; // 設定最大重試次數
+            for (int attempt = 0; attempt < maxRetry; attempt++)
+            {
+                Card_Serial_ctrl(command, 7, ref rec_buf, 7);
+
+                if (BitConverter.ToString(rec_buf) == "1B-05-44-6F-6E-65-21") // Done!
+                {
+                    return 0; // 成功
+                }
+            }
+            return -1; // 重試次數已達上限，回傳錯誤
+        }
+
+        private int Card_Serial_ctrl(byte[] send_buffer, int send_len, ref byte[] recv_buffer, int recv_len) {
+            Thread.Sleep(100);
+            // 傳送指令
+            serialPort_card.DiscardInBuffer();
+            serialPort_card.DiscardOutBuffer();
+            serialPort_card.Write(send_buffer, 0, send_len);
+            Console.WriteLine("Send to Card: " + BitConverter.ToString(send_buffer));
+            Thread.Sleep(500);
+            // 接收Ack
             try
             {
-                // 創建 TCP 客戶端並連接伺服器
-                using (TcpClient client = new TcpClient(serverIp, serverPort))
-                {
-                    // 顯示連接成功的訊息
-                    MessageBox.Show("連接成功！", "訊息", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    // 獲取網路流
-                    NetworkStream stream = client.GetStream();
-
-                    // 取得 TextBox1 中的文字並轉換為 byte[]
-                    string messageToSend = textBox1.Text + " "                  //姓名
-                                                            + textBox3.Text + " "               //電話
-                                                            + textBox4.Text + " "               //Email
-                                                            + textBox5.Text + "\n";           //卡片UID
-                    byte[] dataToSend = Encoding.UTF8.GetBytes(messageToSend);
-
-                    // 發送資料到伺服器
-                    stream.Write(dataToSend, 0, dataToSend.Length);
-                    MessageBox.Show($"已發送訊息：{messageToSend}");
-
-                    // 接收伺服器的回應
-                    byte[] dataReceived = new byte[1024];
-                    int bytesRead = stream.Read(dataReceived, 0, dataReceived.Length);
-                    string messageReceived = Encoding.UTF8.GetString(dataReceived, 0, bytesRead);
-
-                    // 顯示接收到的訊息
-                    MessageBox.Show($"接收到伺服器回應：{messageReceived}");
-                }
+                serialPort_card.Read(recv_buffer, 0, recv_len); // Read result
+                Console.WriteLine("Read from Card: " + BitConverter.ToString(recv_buffer));
             }
-            catch (Exception ex)
+            catch (TimeoutException)
             {
-                // 處理錯誤並顯示錯誤訊息
-                MessageBox.Show($"發生錯誤：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Console.WriteLine("讀取超時！");
+                return -1;
             }
+            return 0;
         }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        // Clear TextBox
+        private void Button_Clear_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void progressBar1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label16_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-            textBox2.Clear();
+            if (textBox_RentLog.Text == "setting") 
+            {
+                StationSetting();
+            }else if(textBox_RentLog.Text == "resetcard")
+            {
+                ResetCard(0);
+                textBox_RentLog.Text = "Card Reset Done!";
+            }
+            textBox_RentLog.Clear();
         }
         private void DisplayByte(Byte data)
         {
@@ -206,7 +284,7 @@ namespace RFID_final
             }
             else
             {
-                textBox2.Text += data.ToString() + Environment.NewLine;
+                textBox_RentLog.Text += data.ToString() + Environment.NewLine;
             }
         }
         private void DisplayString(String data)
@@ -218,11 +296,32 @@ namespace RFID_final
             }
             else
             {
-                textBox2.Text += data + Environment.NewLine;
-                textBox2.SelectionStart = textBox1.Text.Length;
-                textBox2.ScrollToCaret();
+                textBox_RentLog.Text += data + Environment.NewLine;
+                textBox_RentLog.SelectionStart = textBox_SignUp_Name.Text.Length;
+                textBox_RentLog.ScrollToCaret();
             }
         }
+
+        // 依照isLend初始化
+        private void Station_Update()
+        {
+            Button[] button_list = { button_Dock_1, button_Dock_2, button_Dock_3, button_Dock_4 };
+            PictureBox[] picture_list = { pictureBox_Dock_1, pictureBox_Dock_2, pictureBox_Dock_3, pictureBox_Dock_4 };
+            for (int i = 0; i< 4; i++)
+            {
+                if (hasBike[i])
+                {
+                    LoadImageToPictureBox(picture_list[i], "bike.png");
+                    button_list[i].Text = "租借";
+                }
+                else
+                {
+                    LoadImageToPictureBox(picture_list[i], "dock.png");
+                    button_list[i].Text = "歸還";
+                }
+            }
+        }
+
         public void LoadImageToPictureBox(PictureBox pictureBox, string imageName)
         {
             try
@@ -239,62 +338,324 @@ namespace RFID_final
                 }
                 else
                 {
-                    MessageBox.Show("圖片不存在，請確認路徑！", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Console.WriteLine("圖片不存在，請確認路徑！");
+                    //MessageBox.Show("圖片不存在，請確認路徑！", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             catch (Exception ex)
             {
                 // 處理錯誤並顯示錯誤訊息
-                MessageBox.Show($"發生錯誤：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Console.WriteLine($"發生錯誤：{ex.Message}");
+                //MessageBox.Show($"發生錯誤：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void button1_Click_1(object sender, EventArgs e)  //模擬Channel觸發
+        //模擬Channel觸發
+        private void Button_Dock_1_Click(object sender, EventArgs e)
         {
-            ToggleImageForPictureBox(pictureBox1, 1);
+            ToggleImageForPictureBox(button_Dock_1, pictureBox_Dock_1, 1);
         }
-        private void button2_Click(object sender, EventArgs e) 
+        private void Button_Dock_2_Click(object sender, EventArgs e) 
         {
-            ToggleImageForPictureBox(pictureBox2, 2);
+            ToggleImageForPictureBox(button_Dock_2, pictureBox_Dock_2, 2);
         }
-        private void button3_Click(object sender, EventArgs e)
+        private void Button_Dock_3_Click(object sender, EventArgs e)
         {
-            ToggleImageForPictureBox(pictureBox3, 3);
+            ToggleImageForPictureBox(button_Dock_3, pictureBox_Dock_3, 3);
         }
-        private void button4_Click_1(object sender, EventArgs e)
+        private void Button_Dock_4_Click(object sender, EventArgs e)
         {
-            ToggleImageForPictureBox(pictureBox4, 4);
+            ToggleImageForPictureBox(button_Dock_4, pictureBox_Dock_4, 4);
         }
 
-        private void ToggleImageForPictureBox(PictureBox pictureBox, int dockNumber)
+        private void ToggleImageForPictureBox(Button button, PictureBox pictureBox, int dockNumber)
         {
-            if (isLend[dockNumber-1])
+            byte[] bike_id = new byte[2];
+            Get_Bike_Id(ref bike_id);
+            if (hasBike[dockNumber-1])
             {
-                LoadImageToPictureBox(pictureBox, "bike.png");
-                DisplayString("車柱" + dockNumber+ " 已成功還車!  " +"\r\n"
-                                        +"還車時間: " +DateTime.Now.ToString()+"\r\n");
-                MessageBox.Show("請感應交通卡","歸還成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (Rent_bike(bike_id) == 0)
+                {
+                    DisplayString("車柱" + dockNumber + " 已成功借出!  " + "\r\n"
+                            + "借用時間: " + DateTime.Now.ToString() + "\r\n");
+                    AutoClosingMessageBox.Show("借車成功\n請取回卡片", "借車成功", MessageBoxButtons.OK, MessageBoxIcon.Information, 5000);
+                    hasBike[dockNumber - 1] = false;
+                    Station_Update();
+                    return ;
+                }
             }
             else
             {
-                LoadImageToPictureBox(pictureBox, "dock.png");
-                DisplayString("車柱" + dockNumber+" 已成功借出!  "+ "\r\n"   
-                                        + "借用時間: " + DateTime.Now.ToString() + "\r\n");
-                MessageBox.Show("請取回交通卡", "借車成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (Return_bike(bike_id) == 0) 
+                {
+                    DisplayString("車柱" + dockNumber + " 已成功還車!  " + "\r\n"
+                                            + "還車時間: " + DateTime.Now.ToString() + "\r\n");
+                    AutoClosingMessageBox.Show("歸還成功\n請取回卡片", "歸還成功", MessageBoxButtons.OK, MessageBoxIcon.Information, 5000);
+                    hasBike[dockNumber - 1] = true;
+                    Station_Update();
+                    return;
+                }
+            }
+        }
+
+        // 租借
+        private int Rent_bike(byte[] bike_id) 
+        { 
+            byte[] data_bytes = new byte[4];
+            // 確認卡片目前是否註冊
+            if (Read_Card_Block(0, ref data_bytes) != 0)
+            {
+                AutoClosingMessageBox.Show("卡片讀取失敗", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                return -1;
+            }
+            else if (data_bytes[0] != 0xFF)
+            { // 未註冊
+                AutoClosingMessageBox.Show("借車失敗\n卡片未註冊", "借車失敗", MessageBoxButtons.OK, MessageBoxIcon.Warning, 5000);
+                return -1;
             }
 
-            // 切換布林值，讓下一次顯示另一張圖片
-            isLend[dockNumber-1] = !isLend[dockNumber-1];
+            // 確認卡片目前是否借車
+            Read_Card_Block(1, ref data_bytes);
+            if (data_bytes[0] == 0xFF) {
+                AutoClosingMessageBox.Show("借車失敗\n卡片借車中", "借車失敗", MessageBoxButtons.OK, MessageBoxIcon.Warning, 5000);
+                return -1;
+            }
+            // 寫入資訊
+            // Rent Status
+            byte[] send_bytes = new byte[] { 0xFF, 0x00, 0x00, 0x00 };
+            if (Write_Card_Block(1, send_bytes) != 0)
+            {
+                AutoClosingMessageBox.Show("借車失敗(Write Status Error)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                return -1;
+            }
+            // Bike ID & Station
+            Array.Copy(bike_id, 0, send_bytes, 0, 2);
+            Array.Copy(station_id, 0, send_bytes, 2, 2);
+            if (Write_Card_Block(2, send_bytes) != 0)
+            {
+                AutoClosingMessageBox.Show("借車失敗(Write Bike ID & Station Error)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                return -1;
+            }
+
+            // Time
+            DateTime now =  DateTime.Now;
+            int timestamp = (int)(now.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+            byte[] rent_time_byte = BitConverter.GetBytes(timestamp);
+            if (Write_Card_Block(3, rent_time_byte) != 0)
+            {
+                AutoClosingMessageBox.Show("借車失敗(Write Bike ID & Station Error)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                return -1;
+            }
+            
+            return 0;
         }
 
-        private void button8_Click(object sender, EventArgs e)
+        private int Return_bike(byte[] returnBike_id)
         {
-            textBox2.Clear();
-            textBox6.Clear();
-            button6.Enabled = true;
-            groupBox1.Show();
-            tabControl1.Visible = false;
+            byte[] data_bytes = new byte[4];
+            byte[] cardBike_id = new byte[2];
+            byte[] rentStation_id = new byte[2];
+            byte[] rentTime_bytes = new byte[4];
+
+            // 確認卡片目前是否註冊
+            if (Read_Card_Block(0, ref data_bytes) != 0)
+            {
+                AutoClosingMessageBox.Show("卡片讀取失敗", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                return -1;
+            }
+            else if (data_bytes[0] != 0xFF)
+            { // 未註冊
+                AutoClosingMessageBox.Show("還車失敗\n錯卡還車(未註冊)", "還車失敗", MessageBoxButtons.OK, MessageBoxIcon.Warning, 5000);
+                return -1;
+            }
+
+            // 確認卡片目前是否借車
+            Read_Card_Block(1, ref data_bytes);
+            if (data_bytes[0] != 0xFF)
+            {//未借車
+                AutoClosingMessageBox.Show("還車失敗\n錯卡還車(未借車)", "還車失敗", MessageBoxButtons.OK, MessageBoxIcon.Warning, 5000);
+                return -1;
+            }
+
+            // 讀取資訊
+            // Bike ID & Station
+            if (Read_Card_Block(2, ref data_bytes) != 0)
+            {
+                AutoClosingMessageBox.Show("還車失敗(Read Bike ID & Station Error)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                return -1;
+            }
+
+            Array.Copy(data_bytes, 0, cardBike_id, 0, 2);
+            Array.Copy(data_bytes, 2, rentStation_id, 0, 2);
+
+            if (BitConverter.ToString(returnBike_id) != BitConverter.ToString(cardBike_id))
+            {
+                AutoClosingMessageBox.Show("還車失敗\n錯卡還車(車號錯誤)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                return -1;
+            }
+            int stationIndex = CompareStation(rentStation_id);
+            string rentStation_Name;
+            if (stationIndex != -1)
+            {
+                rentStation_Name = station_name[stationIndex];
+            }
+            else
+            {
+                rentStation_Name = "Unknow";
+            }
+
+            // Time
+            DateTime now = DateTime.Now;
+            int nowSec = (int)(now.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+            
+            if (Read_Card_Block(3, ref data_bytes) != 0)
+            {
+                AutoClosingMessageBox.Show("還車失敗(Read Time Error)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                return -1;
+            }
+            Array.Copy(data_bytes, 0, rentTime_bytes, 0, 4);
+            int rentTime_Sec = BitConverter.ToInt32(rentTime_bytes, 0);
+            DateTime restoredDate = new DateTime(1970, 1, 1).AddSeconds(rentTime_Sec);
+            label_Station_Name.Text = comboBox_Station.Text;
+            station_id = stasion_id_list[comboBox_Station.SelectedIndex];
+            TimeSpan duration = now - restoredDate; // 時間差 (還車時間 - 借車時間)
+
+            ResetCard(1); //清除Block1以後的Block
+            
+            string message = "[還車成功]\n\n"
+               + "借用車號：" + BitConverter.ToString(returnBike_id) + "\n"
+               + "借車站點：" + rentStation_Name + "\n"
+               + "借車時間：" + $"{restoredDate}" + "\n"
+               + "↓\n"
+               + "還車站點：" + comboBox_Station.Text + "\n"
+               + "還車時間：" + $"{now}" + "\n\n"
+               + "使用時長：" + $"{duration.Hours} 小時 {duration.Minutes} 分鐘";
+
+            AutoClosingMessageBox.Show(message, "還車成功", MessageBoxButtons.OK, MessageBoxIcon.Information, 10000);
+
+            return 0; 
         }
+
+        private int Get_Bike_Id(ref byte[] bike_id)
+        {
+            bike_id = new byte[] { 0x11, 0x22 };
+            return 0;
+        }
+
+        static int CompareStation(byte[] rentStation_id)
+        {
+            for (int i = 0; i < stasion_id_list.Length; i++)
+            {
+                // 比對 rentStation_id 是否與 stasion_id_list[i] 相等
+                if (rentStation_id.SequenceEqual(stasion_id_list[i]))
+                {
+                    return i; // 返回對應的索引
+                }
+            }
+            return -1; // 找不到匹配的站點，返回 -1
+        }
+
+        void Send_to_server(string messageToSend) {
+            // 還沒判斷是否成功
+            // 把輸出換成 Console.WriteLine();
+            try
+            {
+                // 創建 TCP 客戶端並連接伺服器
+                using (TcpClient client = new TcpClient(serverIp, serverPort))
+                {
+                    // 顯示連接成功的訊息
+                    //MessageBox.Show("連接成功！", "訊息", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    // 獲取網路流
+                    NetworkStream stream = client.GetStream();
+
+                    // 取得 TextBox1 中的文字並轉換為 byte[]
+                    
+                    byte[] dataToSend = Encoding.UTF8.GetBytes(messageToSend);
+
+                    // 發送資料到伺服器
+                    stream.Write(dataToSend, 0, dataToSend.Length);
+                    //MessageBox.Show($"已發送訊息：{messageToSend}");
+
+                    // 接收伺服器的回應
+                    byte[] dataReceived = new byte[1024];
+                    int bytesRead = stream.Read(dataReceived, 0, dataReceived.Length);
+                    string messageReceived = Encoding.UTF8.GetString(dataReceived, 0, bytesRead);
+
+                    // 顯示接收到的訊息
+                    //MessageBox.Show($"接收到伺服器回應：{messageReceived}");
+                }
+            }
+            catch (Exception ex)
+            {
+                // 處理錯誤並顯示錯誤訊息
+                Console.WriteLine($"發生錯誤：{ex.Message}");
+                //MessageBox.Show($"發生錯誤：{ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        }
+
+        // 清除卡片
+        private void Button_Unregister_Click(object sender, EventArgs e)
+        {
+            ResetCard(0);
+            textBox_RentLog.Text = "Card Reset Done!";
+        }
+
+        // 清除卡片Func
+        private void ResetCard(int startBlock) {
+            byte[] empty_block = new byte[4];
+            for (int i = startBlock; i < 4; i++)
+            {
+                if (Write_Card_Block(i, empty_block) != 0)
+                {
+                    Console.WriteLine("Fail！");
+                }
+            }
+        }
+        // 顯示站點設定
+        private void StationSetting()
+        {
+            serialPort_car.Close();
+            serialPort_card.Close();
+            textBox_RentLog.Clear();
+            textBox_Station_Setting.Clear();
+            button_Station_Setting.Enabled = true;
+            groupBox_Station_Setting.Show();
+            tabControl_Main.Visible = false;
+        }
+
+
+    }
+
+    public class AutoClosingMessageBox
+    {
+        System.Threading.Timer _timeoutTimer;
+        string _caption;
+        AutoClosingMessageBox(string text, string caption, MessageBoxButtons messageBoxButtons, MessageBoxIcon messageBoxIcon , int timeout)
+        {
+            _caption = caption;
+            _timeoutTimer = new System.Threading.Timer(OnTimerElapsed,
+                null, timeout, System.Threading.Timeout.Infinite);
+            using (_timeoutTimer)
+                MessageBox.Show(text, caption, messageBoxButtons, messageBoxIcon);
+        }
+        public static void Show(string text, string caption, MessageBoxButtons messageBoxButtons, MessageBoxIcon messageBoxIcon, int timeout)
+        {
+            new AutoClosingMessageBox(text, caption, messageBoxButtons, messageBoxIcon, timeout);
+        }
+        void OnTimerElapsed(object state)
+        {
+            IntPtr mbWnd = FindWindow("#32770", _caption); // lpClassName is #32770 for MessageBox
+            if (mbWnd != IntPtr.Zero)
+                SendMessage(mbWnd, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
+            _timeoutTimer.Dispose();
+        }
+        const int WM_CLOSE = 0x0010;
+        [System.Runtime.InteropServices.DllImport("user32.dll", SetLastError = true)]
+        static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Auto)]
+        static extern IntPtr SendMessage(IntPtr hWnd, UInt32 Msg, IntPtr wParam, IntPtr lParam);
     }
 }
 
