@@ -72,6 +72,7 @@ namespace RFID_final
             this.label11 = new System.Windows.Forms.Label();
             this.comboBox_Bike_Port = new System.Windows.Forms.ComboBox();
             this.textBox_Station_Setting = new System.Windows.Forms.TextBox();
+            this.button_ReadCard = new System.Windows.Forms.Button();
             this.tabControl_Main.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -92,6 +93,7 @@ namespace RFID_final
             this.tabControl_Main.SelectedIndex = 0;
             this.tabControl_Main.Size = new System.Drawing.Size(582, 364);
             this.tabControl_Main.TabIndex = 18;
+            this.tabControl_Main.Click += new System.EventHandler(this.tabControl1_Click);
             // 
             // tabPage1
             // 
@@ -222,6 +224,7 @@ namespace RFID_final
             // 
             // tabPage2
             // 
+            this.tabPage2.Controls.Add(this.button_ReadCard);
             this.tabPage2.Controls.Add(this.button_Unregister);
             this.tabPage2.Controls.Add(this.label16);
             this.tabPage2.Controls.Add(this.label15);
@@ -313,11 +316,11 @@ namespace RFID_final
             // textBox_RentLog
             // 
             this.textBox_RentLog.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.textBox_RentLog.Location = new System.Drawing.Point(20, 93);
+            this.textBox_RentLog.Location = new System.Drawing.Point(20, 79);
             this.textBox_RentLog.Multiline = true;
             this.textBox_RentLog.Name = "textBox_RentLog";
             this.textBox_RentLog.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            this.textBox_RentLog.Size = new System.Drawing.Size(239, 197);
+            this.textBox_RentLog.Size = new System.Drawing.Size(239, 211);
             this.textBox_RentLog.TabIndex = 33;
             // 
             // label_Station_Name
@@ -559,13 +562,23 @@ namespace RFID_final
             this.textBox_Station_Setting.Size = new System.Drawing.Size(183, 293);
             this.textBox_Station_Setting.TabIndex = 33;
             // 
+            // button_ReadCard
+            // 
+            this.button_ReadCard.Location = new System.Drawing.Point(415, 5);
+            this.button_ReadCard.Name = "button_ReadCard";
+            this.button_ReadCard.Size = new System.Drawing.Size(75, 23);
+            this.button_ReadCard.TabIndex = 41;
+            this.button_ReadCard.Text = "卡片讀取";
+            this.button_ReadCard.UseVisualStyleBackColor = true;
+            this.button_ReadCard.Click += new System.EventHandler(this.button_ReadCard_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(580, 373);
-            this.Controls.Add(this.groupBox_Station_Setting);
             this.Controls.Add(this.tabControl_Main);
+            this.Controls.Add(this.groupBox_Station_Setting);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Form1";
@@ -630,6 +643,7 @@ namespace RFID_final
         private System.Windows.Forms.ComboBox comboBox_Station;
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.Button button_Unregister;
+        private System.Windows.Forms.Button button_ReadCard;
     }
 }
 
