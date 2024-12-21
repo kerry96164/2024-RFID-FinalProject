@@ -17,6 +17,7 @@ namespace RFID_final
 {
     public partial class Form1 : Form
     {
+        private delegate void delegateStation_Update();
         public Form1()
         {
             InitializeComponent();
@@ -25,6 +26,7 @@ namespace RFID_final
         static SerialPort serialPort_card; // 卡片用Port1
         static SerialPort serialPort_bike; // 車柱用Port2
         static byte[] station_id = new byte[2]; // 站點ID
+        static string station_Name;
         static byte[][] stasion_id_list =
         {
             new byte[] { 0x0A, 0x01 }, // 交大A站
@@ -33,8 +35,23 @@ namespace RFID_final
             new byte[] { 0x0D, 0x04 }  // 交大D站
         };
 
-        private bool[] hasBike = { false, true, true, false };  // 用來追蹤每個 PictureBox 當前顯示的圖片狀態
-        string[] station_name = new string[] { "交大A站", "交大B站", "交大C站", "交大D站" };
+        static bool[] hasBike_list = { false, true, true, false };  // 用來追蹤每個 PictureBox 當前顯示的圖片狀態
+
+        static byte[][] hasBikeID_list =
+        {
+            new byte[3],
+            new byte[3] { 0xF0, 0x13, 0x00 },
+            new byte[3] { 0xF0, 0x0F, 0x00 },
+            new byte[3]
+        };
+        string[] station_name_list = new string[] { "交大A站", "交大B站", "交大C站", "交大D站" };
+        static byte[][] bikeID_list =
+        {
+            new byte[3] { 0xF0, 0x13, 0x00 },
+            new byte[3] { 0xF0, 0x13, 0x00 },
+            new byte[3] { 0xF0, 0x0F, 0x00 },
+            new byte[3] { 0xF0, 0x1B, 0x00 }
+        };
 
         delegate void DisplayB(Byte data);
         delegate void DisplayS(String data);
@@ -46,7 +63,7 @@ namespace RFID_final
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            comboBox_Station.DataSource = station_name;
+            comboBox_Station.DataSource = station_name_list;
             serialPort_card = new SerialPort();
             serialPort_bike = new SerialPort();
             groupBox_Station_Setting.Show();
@@ -107,6 +124,7 @@ namespace RFID_final
                 tabControl_Main.SelectedIndex = 1;//借還車
                 groupBox_Station_Setting.Hide();
                 tabControl_Main.Visible = true;
+                station_Name = comboBox_Station.Text;
                 startThread();
                 System.Console.WriteLine("START\n");
             }
@@ -167,6 +185,11 @@ namespace RFID_final
                         System.Console.WriteLine(BitConverter.ToString(data_buf));
                         dockIndex = data_buf[1];
                         Array.Copy(data_buf, 2, bikeID, 0, 3);
+                        if (CompareBikeId(bikeID) == -1)
+                        {
+                            System.Console.WriteLine("錯誤車號");
+                            continue;
+                        }
 
                         string text = "車柱" + Convert.ToString(dockIndex)
                                     + " " + BitConverter.ToString(bikeID);
@@ -207,7 +230,8 @@ namespace RFID_final
 
             catch (Exception ex)
             {
-                //MessageBox.Show(string.Format("問題是{0}", ex.ToString()), "Bike ID Error ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                System.Console.WriteLine(string.Format("問題是{0}", ex.ToString()));
+                return;
             }
         }
         
@@ -285,9 +309,10 @@ namespace RFID_final
             {
                 Card_Serial_ctrl(command, 2, ref rec_buf, 16);
 
-                if (rec_buf[2] != 0x0F)
-                {  // Read Fail
-                    return -1;
+                if (rec_buf[2] == 0x0F)
+                {
+                    Array.Copy(rec_buf, 3, uid_bytes, 0, 4);
+                    return 0;
                 }
             }
 
@@ -410,19 +435,28 @@ namespace RFID_final
         // 依照isLend初始化
         private void Station_Update()
         {
-            Button[] button_list = { button_Dock_1, button_Dock_2, button_Dock_3, button_Dock_4 };
-            PictureBox[] picture_list = { pictureBox_Dock_1, pictureBox_Dock_2, pictureBox_Dock_3, pictureBox_Dock_4 };
-            for (int i = 0; i< 4; i++)
+            if (this.InvokeRequired)
             {
-                if (hasBike[i])
+                this.Invoke(new Action(Station_Update));
+            }
+            else
+            {
+                Button[] button_list = { button_Dock_1, button_Dock_2, button_Dock_3, button_Dock_4 };
+                PictureBox[] picture_list = { pictureBox_Dock_1, pictureBox_Dock_2, pictureBox_Dock_3, pictureBox_Dock_4 };
+                for (int i = 0; i < 4; i++)
                 {
-                    LoadImageToPictureBox(picture_list[i], "bike.png");
-                    button_list[i].Text = "租借";
-                }
-                else
-                {
-                    LoadImageToPictureBox(picture_list[i], "dock.png");
-                    button_list[i].Text = "歸還";
+                    if (hasBike_list[i])
+                    {
+                        LoadImageToPictureBox(picture_list[i], "bike.png");
+                        //button_list[i].Text = "租借";
+                        button_list[i].Enabled = true;
+                    }
+                    else
+                    {
+                        LoadImageToPictureBox(picture_list[i], "dock.png");
+                        //button_list[i].Text = "歸還";
+                        button_list[i].Enabled = false;
+                    }
                 }
             }
         }
@@ -459,25 +493,29 @@ namespace RFID_final
         private void Button_Dock_1_Click(object sender, EventArgs e)
         {
             byte[] bike_id = new byte[3];
-            Get_Fake_Bike_Id(ref bike_id);
+            //Get_Fake_Bike_Id(ref bike_id);
+            bike_id = hasBikeID_list[0];
             bikeDetected(1, bike_id);
         }
         private void Button_Dock_2_Click(object sender, EventArgs e) 
         {
             byte[] bike_id = new byte[3];
-            Get_Fake_Bike_Id(ref bike_id);
+            //Get_Fake_Bike_Id(ref bike_id);
+            bike_id = hasBikeID_list[1];
             bikeDetected(2, bike_id);
         }
         private void Button_Dock_3_Click(object sender, EventArgs e)
         {
             byte[] bike_id = new byte[3];
-            Get_Fake_Bike_Id(ref bike_id);
+            //Get_Fake_Bike_Id(ref bike_id);
+            bike_id = hasBikeID_list[2];
             bikeDetected(3, bike_id);
         }
         private void Button_Dock_4_Click(object sender, EventArgs e)
         {
             byte[] bike_id = new byte[3];
-            Get_Fake_Bike_Id(ref bike_id);
+            //Get_Fake_Bike_Id(ref bike_id);
+            bike_id = hasBikeID_list[3];
             bikeDetected(4, bike_id);
         }
 
@@ -485,24 +523,24 @@ namespace RFID_final
         {
             //tabControl_Main.SelectedIndex = 1;
             MessageBox.Show("請將卡片置於感應區", "訊息", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            if (hasBike[dockNumber-1])
+            if (hasBike_list[dockNumber-1])
             {
-                if (Rent_bike(bike_id) == 0)
+                if (Rent_bike(bike_id, dockNumber) == 0)
                 {
                     DisplayString_RentLog("車柱" + dockNumber + " 已成功借出!  " + "\r\n"
                             + "借用時間: " + DateTime.Now.ToString() + "\r\n");
                     MessageBox.Show("借車成功\n請取回卡片及車輛", "借車成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    hasBike[dockNumber - 1] = false;
+                    hasBike_list[dockNumber - 1] = false;
                 }
             }
             else
             {
-                if (Return_bike(bike_id) == 0) 
+                if (Return_bike(bike_id, dockNumber) == 0) 
                 {
                     DisplayString_RentLog("車柱" + dockNumber + " 已成功還車!  " + "\r\n"
                                             + "還車時間: " + DateTime.Now.ToString() + "\r\n");
                     MessageBox.Show("歸還成功\n請取回卡片", "歸還成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    hasBike[dockNumber - 1] = true;
+                    hasBike_list[dockNumber - 1] = true;
                 }
             }
             Station_Update();
@@ -511,8 +549,9 @@ namespace RFID_final
         }
 
         // 租借
-        private int Rent_bike(byte[] bike_id) 
-        { 
+        private int Rent_bike(byte[] bike_id, int dockNumber) 
+        {
+            DisplayString_RentLog("資料讀取中........" + "\r\n");
             byte[] data_bytes = new byte[4];
             // 確認卡片目前是否註冊
             if (Read_Card_Block(0, ref data_bytes) != 0)
@@ -559,12 +598,13 @@ namespace RFID_final
                 AutoClosingMessageBox.Show("借車失敗(Write Bike ID & Station Error)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
                 return -1;
             }
-            
+            hasBikeID_list[dockNumber - 1] = new byte[3];
             return 0;
         }
 
-        private int Return_bike(byte[] returnBike_id)
+        private int Return_bike(byte[] returnBike_id,int dockNumber)
         {
+            DisplayString_RentLog("資料讀取中........" + "\r\n");
             byte[] data_bytes = new byte[4];
             byte[] cardBike_id = new byte[3];
             byte[] rentStation_id = new byte[2];
@@ -611,7 +651,7 @@ namespace RFID_final
             string rentStation_Name;
             if (stationIndex != -1)
             {
-                rentStation_Name = station_name[stationIndex];
+                rentStation_Name = station_name_list[stationIndex];
             }
             else
             {
@@ -621,19 +661,17 @@ namespace RFID_final
             // Time
             DateTime now = DateTime.Now;
             int nowSec = (int)(now.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
-            
+
             if (Read_Card_Block(3, ref data_bytes) != 0)
             {
                 AutoClosingMessageBox.Show("還車失敗(Read Time Error)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
                 return -1;
             }
+
             Array.Copy(data_bytes, 0, rentTime_bytes, 0, 4);
             int rentTime_Sec = BitConverter.ToInt32(rentTime_bytes, 0);
             DateTime restoredDate = new DateTime(1970, 1, 1).AddSeconds(rentTime_Sec);
-            label_Station_Name.Text = comboBox_Station.Text;
-            station_id = stasion_id_list[comboBox_Station.SelectedIndex];
             TimeSpan duration = now - restoredDate; // 時間差 (還車時間 - 借車時間)
-
             ResetCard(1); //清除Block1以後的Block
             
             string message = "[還車成功]\n\n"
@@ -641,10 +679,11 @@ namespace RFID_final
                + "借車站點：" + rentStation_Name + "\n"
                + "借車時間：" + $"{restoredDate}" + "\n"
                + "↓\n"
-               + "還車站點：" + comboBox_Station.Text + "\n"
+               + "還車站點：" + station_Name + "\n"
                + "還車時間：" + $"{now}" + "\n\n"
                + "使用時長：" + $"{duration.Hours} 小時 {duration.Minutes} 分鐘";
 
+            hasBikeID_list[dockNumber - 1] = returnBike_id;
             AutoClosingMessageBox.Show(message, "還車成功", MessageBoxButtons.OK, MessageBoxIcon.Information, 10000);
 
             return 0; 
@@ -662,6 +701,19 @@ namespace RFID_final
             {
                 // 比對 rentStation_id 是否與 stasion_id_list[i] 相等
                 if (rentStation_id.SequenceEqual(stasion_id_list[i]))
+                {
+                    return i; // 返回對應的索引
+                }
+            }
+            return -1; // 找不到匹配的站點，返回 -1
+        }
+
+        static int CompareBikeId(byte[] bike_id)
+        {
+            for (int i = 0; i < bikeID_list.Length; i++)
+            {
+                // 比對 rentStation_id 是否與 stasion_id_list[i] 相等
+                if (bike_id.SequenceEqual(bikeID_list[i]))
                 {
                     return i; // 返回對應的索引
                 }
@@ -712,8 +764,9 @@ namespace RFID_final
         // 清除卡片
         private void Button_Unregister_Click(object sender, EventArgs e)
         {
+            DisplayString_RentLog("資料讀取中........" + "\r\n");
             ResetCard(0);
-            textBox_RentLog.Text = "Card Reset Done!";
+            DisplayString_RentLog("Card Reset Done!" + "\r\n");
         }
 
         // 清除卡片Func
@@ -763,12 +816,12 @@ namespace RFID_final
             //TabPage current = (sender as TabControl).SelectedTab;
             if (tabControl_Main.SelectedIndex == 0)
             {
-                System.Console.WriteLine("F");
+                //System.Console.WriteLine("F");
                 stopThread();
             }
             else
             {
-                System.Console.WriteLine("T");
+                //System.Console.WriteLine("T");
                 startThread();
             }
         }
@@ -781,16 +834,19 @@ namespace RFID_final
             byte[] rentTime_bytes = new byte[4];
             string signUp = "已註冊";
             string rent = "未借車";
+
+            DisplayString_RentLog("資料讀取中........" + "\r\n");
+
             // 確認卡片目前是否註冊
             if (Read_Card_Block(0, ref data_bytes) != 0)
             {
-                AutoClosingMessageBox.Show("卡片讀取失敗", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                //AutoClosingMessageBox.Show("卡片讀取失敗", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
+                DisplayString_RentLog("[錯誤] 卡片讀取失敗" + "\r\n");
                 return ;
             }
             else if (data_bytes[0] != 0xFF)
             { // 未註冊
                 signUp = "未註冊";
-                return ;
             }
 
             // 確認卡片目前是否借車
@@ -842,11 +898,17 @@ namespace RFID_final
     }
 }
 /*
-64 個可儲存4 Byte 資料的 Block
-
-Block\Byte	1			2			3			4
-0			註冊(00/FF)	
-1			借車(00/FF) 借車車號1B	借車車號2B  借車車號3B
-2			X       	X           借車站點1B	借車站點2B
-3			借車時間1B	借車時間1B	借車時間1B	借車時間1B 
-*/
+ * Card
+ * 64 個可儲存4 Byte 資料的 Block
+ * Block\Byte	1			2			3			4
+ * 0			註冊(00/FF)	
+ * 1			借車(00/FF) 借車車號1B	借車車號2B  借車車號3B
+ * 2			X       	X           借車站點1B	借車站點2B
+ * 3			借車時間1B	借車時間1B	借車時間1B	借車時間1B
+ * 
+ * Bike ID
+ * A1   F0 23 00
+ * A2   F0 13 00
+ * A3   F0 0F 00
+ * A4   F0 1B 00 
+ */

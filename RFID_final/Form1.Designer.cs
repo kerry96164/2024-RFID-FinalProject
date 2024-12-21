@@ -42,7 +42,7 @@ namespace RFID_final
             this.label5 = new System.Windows.Forms.Label();
             this.textBox_SignUp_Name = new System.Windows.Forms.TextBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.button_Unregister = new System.Windows.Forms.Button();
+            this.button_ReadCard = new System.Windows.Forms.Button();
             this.label16 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
@@ -72,7 +72,6 @@ namespace RFID_final
             this.label11 = new System.Windows.Forms.Label();
             this.comboBox_Bike_Port = new System.Windows.Forms.ComboBox();
             this.textBox_Station_Setting = new System.Windows.Forms.TextBox();
-            this.button_ReadCard = new System.Windows.Forms.Button();
             this.tabControl_Main.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -225,7 +224,6 @@ namespace RFID_final
             // tabPage2
             // 
             this.tabPage2.Controls.Add(this.button_ReadCard);
-            this.tabPage2.Controls.Add(this.button_Unregister);
             this.tabPage2.Controls.Add(this.label16);
             this.tabPage2.Controls.Add(this.label15);
             this.tabPage2.Controls.Add(this.label14);
@@ -251,15 +249,15 @@ namespace RFID_final
             this.tabPage2.Text = "借還車";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
-            // button_Unregister
+            // button_ReadCard
             // 
-            this.button_Unregister.Location = new System.Drawing.Point(496, 5);
-            this.button_Unregister.Name = "button_Unregister";
-            this.button_Unregister.Size = new System.Drawing.Size(75, 23);
-            this.button_Unregister.TabIndex = 40;
-            this.button_Unregister.Text = "卡片清除";
-            this.button_Unregister.UseVisualStyleBackColor = true;
-            this.button_Unregister.Click += new System.EventHandler(this.Button_Unregister_Click);
+            this.button_ReadCard.Location = new System.Drawing.Point(494, 5);
+            this.button_ReadCard.Name = "button_ReadCard";
+            this.button_ReadCard.Size = new System.Drawing.Size(75, 23);
+            this.button_ReadCard.TabIndex = 41;
+            this.button_ReadCard.Text = "卡片讀取";
+            this.button_ReadCard.UseVisualStyleBackColor = true;
+            this.button_ReadCard.Click += new System.EventHandler(this.button_ReadCard_Click);
             // 
             // label16
             // 
@@ -562,16 +560,6 @@ namespace RFID_final
             this.textBox_Station_Setting.Size = new System.Drawing.Size(183, 293);
             this.textBox_Station_Setting.TabIndex = 33;
             // 
-            // button_ReadCard
-            // 
-            this.button_ReadCard.Location = new System.Drawing.Point(415, 5);
-            this.button_ReadCard.Name = "button_ReadCard";
-            this.button_ReadCard.Size = new System.Drawing.Size(75, 23);
-            this.button_ReadCard.TabIndex = 41;
-            this.button_ReadCard.Text = "卡片讀取";
-            this.button_ReadCard.UseVisualStyleBackColor = true;
-            this.button_ReadCard.Click += new System.EventHandler(this.button_ReadCard_Click);
-            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -642,7 +630,6 @@ namespace RFID_final
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.ComboBox comboBox_Station;
         private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.Button button_Unregister;
         private System.Windows.Forms.Button button_ReadCard;
     }
 }
