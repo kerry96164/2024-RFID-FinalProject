@@ -279,15 +279,20 @@ namespace RFID_final
 
             command[0] = 0x1B;
             command[1] = 0x49; // I
+            
+            int maxRetry = 5;  // 設定最大重試次數
+            for (int attempt = 0; attempt < maxRetry; attempt++)
+            {
+                Card_Serial_ctrl(command, 2, ref rec_buf, 16);
 
-            Card_Serial_ctrl(command, 2, ref rec_buf, 16);
-
-            if (rec_buf[2] != 0x0F)
-            {  // Read Fail
-                return -1;
+                if (rec_buf[2] != 0x0F)
+                {  // Read Fail
+                    return -1;
+                }
             }
-            Array.Copy(rec_buf, 3, uid_bytes, 0, 4);
-            return 0;
+
+            // 重試達到最大次數後仍然失敗，返回錯誤碼
+            return -1;  // 讀取失敗
         }
 
         private int Read_Card_Block(int index, ref byte[] buffer_bytes)
