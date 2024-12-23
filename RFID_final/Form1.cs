@@ -26,6 +26,8 @@ namespace RFID_final
         static SerialPort serialPort_card; // 卡片用Port1
         static SerialPort serialPort_bike; // 車柱用Port2
         static byte[] station_id = new byte[2]; // 站點ID
+        static byte[] uid_bytes = new byte[4];
+        static byte[] data_bytes = new byte[4]; //卡片ID
         static string station_Name;
         static byte[][] stasion_id_list =
         {
@@ -58,7 +60,8 @@ namespace RFID_final
 
 
         // 設定伺服器的 IP 和 Port
-        string serverIp = "140.113.13.197"; // 本地測試
+        string serverIp = "127.0.0.1"; // 本地測試
+        // string serverIp = "140.113.13.197"; // kerry IP
         int serverPort = 5000; // 伺服器監聽的 Port
 
         private void Form1_Load(object sender, EventArgs e)
@@ -66,6 +69,8 @@ namespace RFID_final
             comboBox_Station.DataSource = station_name_list;
             serialPort_card = new SerialPort();
             serialPort_bike = new SerialPort();
+            //groupBox_Station_Setting.Hide();
+            //tabControl_Main.Visible = true;
             groupBox_Station_Setting.Show();
             tabControl_Main.Visible = false;
             string[] serialitems_card = SerialPort.GetPortNames();
@@ -269,13 +274,6 @@ namespace RFID_final
                 AutoClosingMessageBox.Show("此卡片已註冊", "註冊資訊", MessageBoxButtons.OK, MessageBoxIcon.Warning, 5000);
             }
             else { //未註冊
-                /*
-                string messageToSend = textBox1.Text + " "      //姓名
-                                     + textBox3.Text + " "      //電話
-                                     + textBox4.Text + " "      //Email
-                                     + BitConverter.ToString(uid_bytes) + "\n";   //卡片UID
-                send_to_server(messageToSend);
-                */
                 byte[] send_bytes = new byte[4] {0xFF, 0x00, 0x00, 0x00 };
                 if (Write_Card_Block(0, send_bytes) != 0) {
                     AutoClosingMessageBox.Show("註冊失敗(Write Error)", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error, 5000);
@@ -287,6 +285,13 @@ namespace RFID_final
                                    + "Email：" + textBox_SignUp_Email.Text + "\n"      //Email
                                    + "卡片UID：" + BitConverter.ToString(uid_bytes) + "\n";   //卡片UID
                     AutoClosingMessageBox.Show(message, "註冊資訊", MessageBoxButtons.OK, MessageBoxIcon.Information, 10000);
+                    
+                    // 發送註冊資料給Server
+                    string messageToSend = textBox_SignUp_Name.Text + " "      //姓名
+                     + textBox_SignUp_Phone.Text + " "      //電話
+                     + textBox_SignUp_Email.Text + " "      //Email
+                     + BitConverter.ToString(uid_bytes);   //卡片UID
+                    Send_to_server(messageToSend);
                 }
             }
             // 已註冊 或 完成註冊
@@ -730,7 +735,8 @@ namespace RFID_final
                 using (TcpClient client = new TcpClient(serverIp, serverPort))
                 {
                     // 顯示連接成功的訊息
-                    //MessageBox.Show("連接成功！", "訊息", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Console.WriteLine("連接成功！", "訊息", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                   //MessageBox.Show("連接成功！", "訊息", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     // 獲取網路流
                     NetworkStream stream = client.GetStream();
@@ -741,6 +747,7 @@ namespace RFID_final
 
                     // 發送資料到伺服器
                     stream.Write(dataToSend, 0, dataToSend.Length);
+                    Console.WriteLine($"已發送訊息：{messageToSend}");
                     //MessageBox.Show($"已發送訊息：{messageToSend}");
 
                     // 接收伺服器的回應
@@ -749,6 +756,7 @@ namespace RFID_final
                     string messageReceived = Encoding.UTF8.GetString(dataReceived, 0, bytesRead);
 
                     // 顯示接收到的訊息
+                    Console.WriteLine($"接收到伺服器回應：{messageReceived}");
                     //MessageBox.Show($"接收到伺服器回應：{messageReceived}");
                 }
             }
